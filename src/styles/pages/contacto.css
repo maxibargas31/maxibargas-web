@@ -1,0 +1,35 @@
+/* ═══ CONTACTO — MAXI BARGAS ═══ */
+
+.c-hero { border-bottom: 0; }
+.c-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: start; }
+.c-title { margin-top: 20px; }
+.c-lead { margin: 28px 0 36px; }
+
+.c-ways { border-top: 1px solid var(--mb-line); }
+.c-ways li {
+  display: grid; gap: 6px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--mb-line);
+}
+.c-way-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 18px; font-weight: 500;
+  overflow-wrap: anywhere;
+  width: fit-content;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.c-way-link:hover { border-bottom-color: var(--mb-accent); }
+.c-way-link svg { width: 18px; height: 18px; color: var(--mb-accent); flex: none; }
+.c-way-pair { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+
+.c-where { margin-top: 32px; display: grid; gap: 12px; }
+.c-where div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; font-size: 14px; }
+.c-where dt { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mb-muted); padding-top: 2px; }
+
+@media (max-width: 860px) {
+  .c-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .c-where div { grid-template-columns: 1fr; gap: 2px; }
+}

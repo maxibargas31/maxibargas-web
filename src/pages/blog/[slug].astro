@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import MBLayout from '../../layouts/MBLayout.astro';
+import '../../styles/pages/blog.css';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<MBLayout title={`${post.data.title} — Maxi Bargas`} description={post.data.description}>
+  <article class="mb-section">
+    <div class="mb-wrap b-post">
+      <p class="mb-label is-accent">{post.data.tags[0] ?? 'Blog'}</p>
+      <h1 class="mb-h1 b-post-title">{post.data.title}<span class="dot">.</span></h1>
+      <div class="post-content">
+        <Content />
+      </div>
+    </div>
+  </article>
+</MBLayout>

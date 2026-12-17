@@ -1,0 +1,49 @@
+---
+/* Layout de la marca Maxi Bargas (Design System "Maxi Bargas").
+   theme="k4l" aplica el tema claro con el verde de Kine4Life al contenido; header y footer siguen la marca madre. */
+import SEO from '../components/layout/SEO.astro';
+import Header from '../components/mb/Header.astro';
+import Footer from '../components/mb/Footer.astro';
+import '../styles/mb/tokens.css';
+import '../styles/mb/base.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  schema?: boolean;
+  canonical?: boolean;
+  theme?: 'dark' | 'k4l';
+}
+
+const { theme = 'dark', ...props } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script is:inline>document.documentElement.classList.add('js');</script>
+  <SEO {...props} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" />
+</head>
+<body>
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+  <Header />
+  <main id="contenido" data-theme={theme === 'k4l' ? 'k4l' : undefined}>
+    <slot />
+  </main>
+  <Footer />
+
+  <script>
+    import '../scripts/nav';
+    import '../scripts/reveal';
+  </script>
+</body>
+</html>

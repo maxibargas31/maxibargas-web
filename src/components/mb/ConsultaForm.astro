@@ -1,0 +1,132 @@
+---
+/*
+  Formulario "Contame qué te pasa" — Netlify Forms (consulta-kine4life).
+  Lo usa Contacto (antes también la Home). Se envía por fetch a "/" (sin recargar la página);
+  Netlify detecta el formulario en el HTML generado durante el deploy.
+  No conecta newsletter, CRM ni emails automáticos al paciente.
+*/
+import Icon from './Icon.astro';
+import { brand, cta } from '../../config/site';
+import '../../styles/mb/form.css';
+
+const FORM_NAME = 'consulta-kine4life';
+const SUBJECT = '[K4L Consulta] Nueva consulta desde la web';
+---
+<form
+  class="k-form"
+  id="form-consulta"
+  name={FORM_NAME}
+  method="POST"
+  action="/"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+>
+  <input type="hidden" name="form-name" value={FORM_NAME} />
+  <input type="hidden" name="subject" value={SUBJECT} />
+  <p class="k-hp" aria-hidden="true">
+    <label>No completar este campo: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="k-form-row">
+    <div class="k-field">
+      <label for="c-nombre">Nombre</label>
+      <input id="c-nombre" name="nombre" type="text" autocomplete="name" required />
+    </div>
+    <div class="k-field">
+      <label for="c-email">Email</label>
+      <input id="c-email" name="email" type="email" autocomplete="email" required />
+    </div>
+  </div>
+
+  <div class="k-field">
+    <label for="c-whatsapp">WhatsApp <span class="k-opt">(opcional)</span></label>
+    <input id="c-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" />
+  </div>
+
+  <fieldset class="k-field k-choice">
+    <legend>¿Qué te interesa? <span class="k-opt">(opcional)</span></legend>
+    <div class="k-choice-options">
+      <label class="k-pill"><input type="radio" name="interes" value="training" /><span>Training</span></label>
+      <label class="k-pill"><input type="radio" name="interes" value="kine4life" /><span>Kine4Life</span></label>
+      <label class="k-pill"><input type="radio" name="interes" value="no-se" /><span>No sé todavía</span></label>
+    </div>
+  </fieldset>
+
+  <div class="k-field">
+    <label for="c-pasa">¿Qué te está pasando?</label>
+    <textarea id="c-pasa" name="consulta" rows="4" required placeholder="Contame brevemente qué sentís, desde cuándo y cuándo aparece la molestia."></textarea>
+  </div>
+
+  <div class="k-field">
+    <label for="c-objetivo">¿Qué te gustaría poder volver a hacer? <span class="k-opt">(opcional)</span></label>
+    <textarea id="c-objetivo" name="objetivo" rows="2" placeholder="Entrenar, trabajar sin molestias, correr, jugar al fútbol, moverte con más confianza…"></textarea>
+  </div>
+
+  <fieldset class="k-field k-choice">
+    <legend>¿Cómo preferís que te contacte?</legend>
+    <div class="k-choice-options">
+      <label class="k-pill"><input type="radio" name="preferencia_contacto" value="email" required /><span><Icon name="mail" /> Email</span></label>
+      <label class="k-pill"><input type="radio" name="preferencia_contacto" value="whatsapp" /><span><Icon name="message" /> WhatsApp</span></label>
+    </div>
+  </fieldset>
+
+  <div class="k-checks">
+    <label class="k-check">
+      <input type="checkbox" name="consentimiento_consulta" value="si" required />
+      <span>Acepto que {brand.name} utilice la información que proporciono para responder mi consulta y contactarme en relación con ella.</span>
+    </label>
+    <label class="k-check">
+      <input type="checkbox" name="consentimiento_contenidos" value="si" />
+      <span>También quiero recibir ocasionalmente contenidos de {brand.name} sobre movimiento, salud y entrenamiento.</span>
+    </label>
+  </div>
+
+  <button type="submit" class="mb-btn mb-btn--primary k-form-submit">Enviar mi consulta <Icon name="arrow-right" /></button>
+
+  <p class="k-form-note"><Icon name="info" size={16} /> Este formulario no sustituye una evaluación profesional ni está destinado a urgencias médicas.</p>
+
+  <p class="k-form-status is-ok" data-status="ok" role="status" tabindex="-1" hidden>
+    Gracias. Recibí tu consulta y voy a responderte lo antes posible.
+  </p>
+  <p class="k-form-status is-error" data-status="error" role="alert" hidden>
+    No se pudo enviar la consulta. Probá de nuevo en unos minutos o <a href={cta.whatsapp} target="_blank" rel="noopener">escribime por WhatsApp</a>.
+  </p>
+</form>
+
+<script>
+  // Envío a Netlify Forms sin salir de la página.
+  const form = document.getElementById('form-consulta') as HTMLFormElement | null;
+
+  if (form) {
+    const ok = form.querySelector<HTMLElement>('[data-status="ok"]');
+    const error = form.querySelector<HTMLElement>('[data-status="error"]');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (ok) ok.hidden = true;
+      if (error) error.hidden = true;
+      if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+
+      try {
+        const data = new FormData(form);
+        const body = new URLSearchParams();
+        data.forEach((value, key) => body.append(key, String(value)));
+
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        form.reset();
+        if (ok) { ok.hidden = false; ok.focus({ preventScroll: true }); ok.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      } catch {
+        if (error) { error.hidden = false; error.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      } finally {
+        if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
+      }
+    });
+  }
+</script>

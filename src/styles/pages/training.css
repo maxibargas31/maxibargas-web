@@ -1,0 +1,45 @@
+/* ═══ TRAINING — MAXI BARGAS ═══ */
+
+.t-hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
+.t-title { margin-top: 20px; font-size: clamp(48px, 7vw, 96px); }
+.t-lead { margin: 28px 0 32px; }
+.t-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.t-hour { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end; }
+.t-hour .mb-muted { font-size: 17px; max-width: 42ch; }
+
+.t-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.t-pillars li { border-top: 2px solid var(--mb-line); padding-top: 20px; }
+.t-pillars li:first-child { border-top-color: var(--mb-accent); }
+.t-pillars h3 { font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
+
+.t-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.t-mode {
+  display: flex; flex-direction: column; gap: 14px;
+  min-height: 320px;
+  padding: clamp(24px, 3.5vw, 40px);
+  border: 1px solid var(--mb-line);
+  border-radius: var(--mb-r);
+  background: var(--mb-bg-2);
+}
+.t-mode .mb-btn { margin-top: auto; align-self: flex-start; }
+
+.t-who { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+.t-who h2 { margin-top: 20px; }
+.t-bridge { margin-top: 28px; color: var(--mb-muted); max-width: 52ch; }
+.t-bridge a { color: var(--mb-ink); text-decoration: underline; text-decoration-color: var(--mb-accent); text-underline-offset: 4px; }
+
+.t-cta { border-bottom: 0; }
+.t-cta .mb-display { max-width: 16ch; margin-bottom: 36px; }
+
+@media (max-width: 860px) {
+  .t-hero-grid, .t-hour, .t-modes, .t-who { grid-template-columns: 1fr; }
+  .t-hero-grid .mb-photo { max-width: 460px; }
+  .t-pillars { grid-template-columns: 1fr 1fr; }
+  .t-mode { min-height: 0; }
+}
+@media (max-width: 520px) {
+  .t-pillars { grid-template-columns: 1fr; }
+  .t-actions .mb-btn { width: 100%; }
+  .t-hero-grid .mb-photo { aspect-ratio: 5 / 4; }
+}

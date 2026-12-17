@@ -1,0 +1,53 @@
+---
+import MBLayout from '../layouts/MBLayout.astro';
+import Icon from '../components/mb/Icon.astro';
+import ConsultaForm from '../components/mb/ConsultaForm.astro';
+import { brand, contact, cta, services, social } from '../config/site';
+import '../styles/pages/contacto.css';
+---
+<MBLayout
+  title={`Contacto — ${brand.name}`}
+  description={`Escribime por WhatsApp o con el formulario. Training en ${brand.city} y online; Kine4Life en ${brand.consultorio} y a domicilio.`}
+>
+  <section class="mb-section c-hero">
+    <div class="mb-wrap c-grid">
+      <div class="c-copy" data-reveal>
+        <p class="mb-label is-accent">Contacto</p>
+        <h1 class="mb-display c-title">Contame qué te pasa<span class="dot">.</span></h1>
+        <p class="mb-lead c-lead">Lo primero es saber qué querés. Contame tu objetivo o lo que te está frenando, y vemos qué plan se ajusta mejor a vos.</p>
+
+        <ul class="c-ways">
+          <li>
+            <span class="mb-label">WhatsApp</span>
+            <a href={cta.whatsapp} target="_blank" rel="noopener" class="c-way-link"><Icon name="message" /> {contact.whatsapp.display}</a>
+            <span class="mb-muted">La forma más rápida para consultar o coordinar.</span>
+          </li>
+          <li>
+            <span class="mb-label">Email</span>
+            <a href={`mailto:${contact.email}`} class="c-way-link"><Icon name="mail" /> {contact.email}</a>
+          </li>
+          <li>
+            <span class="mb-label">Instagram</span>
+            <span class="c-way-pair">
+              <a href={social.instagram.url} target="_blank" rel="noopener" class="c-way-link">{social.instagram.handle}</a>
+              <a href={social.kine4life.url} target="_blank" rel="noopener" class="c-way-link">{social.kine4life.handle}</a>
+            </span>
+          </li>
+          <li>
+            <span class="mb-label">{services.masaje.name}</span>
+            <a href={services.masaje.booking} target="_blank" rel="noopener" class="c-way-link"><Icon name="arrow-right" /> Reservar en el calendario</a>
+          </li>
+        </ul>
+
+        <dl class="c-where">
+          <div><dt>Training</dt><dd>Presencial en {brand.city} · Online</dd></div>
+          <div><dt>{brand.method}</dt><dd>Consultorio en {brand.consultorio} · A domicilio</dd></div>
+        </dl>
+      </div>
+
+      <div id="contame" data-reveal>
+        <ConsultaForm />
+      </div>
+    </div>
+  </section>
+</MBLayout>

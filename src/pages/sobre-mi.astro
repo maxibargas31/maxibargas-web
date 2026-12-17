@@ -1,0 +1,101 @@
+---
+import MBLayout from '../layouts/MBLayout.astro';
+import Icon from '../components/mb/Icon.astro';
+import Photo from '../components/mb/Photo.astro';
+import { brand, cta } from '../config/site';
+import fotoSobreMi from '../assets/photos/sobre-mi-bolsa.jpg';
+import '../styles/pages/sobre-mi.css';
+// Textos: "Maxi Bargas — Dirección de marca personal" (manifiesto y principio "no vender humo").
+
+const principios = [
+  'Plazos reales: lo que se puede lograr en tres meses, no lo que vende.',
+  'Decir "depende" o "no sé" cuando corresponde.',
+  'Mostrar números reales, también los que no salieron.',
+  'No prometer lo que no depende de mí.',
+];
+---
+<MBLayout
+  title={`Sobre mí — ${brand.name} · ${brand.role}`}
+  description={`Soy ${brand.name}, ${brand.role.toLowerCase()} en ${brand.city}. Entreno todos los días y acompaño a otros a construir un cuerpo fuerte y capaz, sin vender humo.`}
+>
+  <!-- ═══ HERO ═══ -->
+  <section class="mb-section s-hero">
+    <div class="mb-wrap s-hero-grid">
+      <div data-reveal>
+        <p class="mb-label is-accent">Sobre mí</p>
+        <h1 class="mb-display s-title">No vendo humo<span class="dot">.</span></h1>
+        <div class="mb-prose s-intro">
+          <p class="mb-lead">Soy {brand.name}, {brand.role.toLowerCase()}. Durante años estuve del otro lado, gestionando gimnasios y entrenando poco y mal. Cuando salí, armé mi vida para que entrenar no se negocie: hoy entreno todos los días y acompaño a otros a hacer lo mismo, con criterio.</p>
+          <p class="mb-muted">Eso es lo que hago con vos: un plan real, para tu vida real.</p>
+        </div>
+      </div>
+      <Photo label="Maxi" src={fotoSobreMi} alt={`${brand.name} entrenando con una bolsa de arena`} priority />
+    </div>
+  </section>
+
+  <!-- ═══ MANIFIESTO ═══ -->
+  <section class="mb-section mb-inv">
+    <div class="mb-wrap s-manifesto" data-reveal>
+      <div>
+        <p class="mb-label">Manifiesto</p>
+        <p class="mb-h2 s-manifesto-title">El cuerpo es un gran lugar por donde empezar<span class="dot">.</span></p>
+      </div>
+      <div class="mb-prose">
+        <p>Creo que el ser humano tiene una capacidad enorme de desarrollarse. Que muchas veces vivimos por debajo de nuestro verdadero potencial, no porque no podamos más, sino porque todavía no descubrimos de qué somos capaces.</p>
+        <p>Para mí, entrenar es una de las mejores formas de descubrirlo. Cuando entrenás no solo ganás fuerza, resistencia o un mejor físico. También ganás confianza, disciplina, autonomía y otra forma de verte.</p>
+        <p>Me interesa entender cómo funciona una persona: su cuerpo, su mente, lo que hace y su capacidad de cambiar. Estudio, entreno, pruebo, emprendo, me equivoco y aprendo.</p>
+        <p>No tengo todas las respuestas, y no voy a vender humo. Estoy construyendo mi propia vida mientras acompaño a otros a construir la suya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CÓMO LO HAGO ═══ -->
+  <section class="mb-section">
+    <div class="mb-wrap s-how">
+      <div data-reveal>
+        <p class="mb-label is-accent">El principio</p>
+        <h2 class="mb-h2">Hablar de lo real y posible<span class="dot">.</span></h2>
+        <p class="mb-muted s-how-text">No alcanza con decirlo, porque lo dice cualquiera. Se nota en cómo trabajo:</p>
+      </div>
+      <ul class="mb-dotlist" data-reveal>
+        {principios.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ LO QUE HAGO ═══ -->
+  <section class="mb-section">
+    <div class="mb-wrap">
+      <div class="mb-head" data-reveal>
+        <p class="mb-label is-accent">Lo que hago</p>
+        <h2 class="mb-h2">Entiendo el cuerpo cuando algo molesta. Y sé cargarlo<span class="dot">.</span></h2>
+        <p class="mb-muted">Es lo que me separa de la mayoría de los entrenadores y del profesional que solo habla de lesiones. Por eso trabajo en dos caminos que se conectan.</p>
+      </div>
+      <div class="s-paths">
+        <a href="/training" class="s-path" data-reveal>
+          <span class="mb-label">Quiero entrenar</span>
+          <span class="mb-h2">Training<span class="dot">.</span></span>
+          <span class="mb-muted">Entrenamiento 1 a 1 de una hora, con alimentación, hábitos y seguimiento.</span>
+          <span class="s-path-go">Conocer Training <Icon name="arrow-right" /></span>
+        </a>
+        <a href="/kine4life" class="s-path" data-reveal>
+          <span class="mb-label">Algo me molesta</span>
+          <span class="mb-h2">{brand.method}<span class="dot s-dot-k4l">.</span></span>
+          <span class="mb-muted">Kinesiología, masaje terapéutico y ejercicio para el dolor que vuelve.</span>
+          <span class="s-path-go">Conocer {brand.method} <Icon name="arrow-right" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="mb-section s-cta">
+    <div class="mb-wrap" data-reveal>
+      <h2 class="mb-display">Contame qué te pasa<span class="dot">.</span></h2>
+      <div class="s-actions">
+        <a href={cta.contame} class="mb-btn mb-btn--primary">Escribir mi consulta <Icon name="arrow-right" /></a>
+        <a href={cta.whatsapp} target="_blank" rel="noopener" class="mb-btn"><Icon name="message" /> Hablar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</MBLayout>

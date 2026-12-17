@@ -1,0 +1,183 @@
+---
+import MBLayout from '../layouts/MBLayout.astro';
+import Icon from '../components/mb/Icon.astro';
+import Photo from '../components/mb/Photo.astro';
+import { brand, contact, cta } from '../config/site';
+import fotoHome from '../assets/photos/entrenando-peso-muerto.jpg';
+import '../styles/pages/home.css';
+
+// Cliente ideal: 35 a 55 años, de la zona, entrenaba o quiere entrenar, y el cuerpo ya le avisa.
+// Las cuatro señales son de la misma persona (no cuatro públicos distintos).
+const motivos = [
+  { n: '01', title: 'Retomás y te duele', text: 'Cada vez que volvés a entrenar aparece la misma molestia, y terminás dejando.' },
+  { n: '02', title: 'Te cuesta más que antes', text: 'Te falta aire en una escalera, en la cancha o jugando con tus hijos.' },
+  { n: '03', title: 'No te reconocés', text: 'Te mirás al espejo y no te sentís cómodo con cómo te ves.' },
+  { n: '04', title: 'Pensás en el después', text: 'Querés llegar a los 60 o a los 70 haciendo lo que te gusta, sin depender de nadie.' },
+];
+
+const metodo = [
+  { n: '01', title: 'Evaluar', text: 'Entender dónde estás.' },
+  { n: '02', title: 'Recuperar', text: 'Volver a moverte sin miedo.' },
+  { n: '03', title: 'Fortalecer', text: 'Construir capacidad.' },
+  { n: '04', title: 'Volver a hacer', text: 'Lo que querés, sin que el cuerpo te frene.' },
+];
+
+const pilares = [
+  { title: 'Entrenamiento', text: 'Fuerza, músculo y conditioning en una hora.' },
+  { title: 'Alimentación', text: 'En base a lo que te gusta y lo que te nutre, adaptada a tu rutina.' },
+  { title: 'Hábitos', text: 'Hábitos saludables que te acercan a lo que querés lograr.' },
+  { title: 'Seguimiento', text: 'Medimos y ajustamos con datos.' },
+];
+---
+<MBLayout schema>
+  <!-- ═══ HERO ═══ -->
+  <section class="mb-section h-hero">
+    <div class="mb-wrap h-hero-grid">
+      <div data-reveal>
+        <p class="mb-label">{brand.role} · {brand.city}</p>
+        <h1 class="mb-display h-hero-title">Fuerte y en forma, con una hora<span class="dot">.</span></h1>
+        <p class="mb-lead h-hero-lead">{brand.promise}</p>
+        <div class="h-actions">
+          <a href={cta.contame} class="mb-btn mb-btn--primary">Quiero empezar <Icon name="arrow-right" /></a>
+          <a href="#caminos" class="mb-btn">Ver cómo trabajo</a>
+        </div>
+        <ul class="h-meta">
+          <li>Presencial y online</li>
+          <li>1 a 1</li>
+        </ul>
+      </div>
+      <Photo label="Maxi entrenando" src={fotoHome} alt={`${brand.name} entrenando peso muerto en el gimnasio`} priority />
+    </div>
+  </section>
+
+  <!-- ═══ EL PROBLEMA: la deriva y los motivos ═══ -->
+  <section class="mb-section h-drift">
+    <div class="mb-wrap">
+      <div class="h-drift-head" data-reveal>
+        <p class="mb-label is-accent">¿Te pasa?</p>
+        <h2 class="mb-h2">¿Tu cuerpo ya te está avisando<span class="dot">?</span></h2>
+        <p class="mb-lead h-drift-lead">Entrenabas, o te prometiste volver a hacerlo. Pero algo cambió, y lo que antes hacías sin pensar, hoy lo pensás dos veces.</p>
+      </div>
+      <ul class="h-motives" data-reveal>
+        {motivos.map((m) => (
+          <li class="h-motive">
+            <span class="h-motive-n" aria-hidden="true">{m.n}</span>
+            <h3>{m.title}</h3>
+            <p class="mb-muted">{m.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="h-drift-close" data-reveal>La buena noticia: la capacidad se construye. <strong>A cualquier edad, con un plan<span class="dot">.</span></strong></p>
+    </div>
+  </section>
+
+  <!-- ═══ DOS CAMINOS ═══ -->
+  <section class="mb-section" id="caminos">
+    <div class="mb-wrap">
+      <div class="mb-head" data-reveal>
+        <p class="mb-label is-accent">Dos caminos, una misma idea</p>
+        <h2 class="mb-h2">¿Por dónde empezás<span class="dot">?</span></h2>
+        <p class="mb-muted">Del dolor al entrenamiento. Si algo te duele, empezamos por ahí. Si estás listo para entrenar, arrancamos directo.</p>
+      </div>
+
+      <div class="h-paths">
+        <article class="h-path" data-reveal>
+          <p class="mb-label">Quiero entrenar</p>
+          <h3 class="mb-h1">Training<span class="dot">.</span></h3>
+          <p class="mb-muted">Entrenamiento de una hora: fuerza, músculo y conditioning, con plan propio, alimentación y seguimiento.</p>
+          <ul class="h-tags"><li>Presencial en el mini gym</li><li>Online</li><li>Seguimiento</li></ul>
+          <a href="/training" class="mb-btn">Conocer Training <Icon name="arrow-right" /></a>
+        </article>
+
+        <article class="h-path h-path--k4l" data-reveal>
+          <p class="mb-label">Algo me molesta</p>
+          <h3 class="mb-h1">{brand.method}<span class="dot">.</span></h3>
+          <p class="mb-muted">Kinesiología, masaje terapéutico y ejercicio para el dolor que vuelve. En el consultorio de {brand.consultorio} o a domicilio.</p>
+          <ul class="h-tags"><li>Evaluación</li><li>Masaje terapéutico</li><li>Rehabilitación</li></ul>
+          <a href="/kine4life" class="mb-btn">Conocer {brand.method} <Icon name="arrow-right" /></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MÉTODO ═══ -->
+  <section class="mb-section">
+    <div class="mb-wrap">
+      <div class="mb-head" data-reveal>
+        <p class="mb-label is-accent">El método</p>
+        <h2 class="mb-h2">Cómo trabajamos<span class="dot">.</span></h2>
+      </div>
+      <ol class="mb-steps" data-reveal>
+        {metodo.map((s) => (
+          <li class="mb-step">
+            <span class="mb-step-n" aria-hidden="true">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══ FILOSOFÍA ═══ -->
+  <section class="mb-section mb-inv">
+    <div class="mb-wrap" data-reveal>
+      <p class="mb-label">Filosofía</p>
+      <p class="mb-h2 h-quote">Entrenar para ser capaz<span class="dot">.</span></p>
+      <p class="h-quote-text">La fuerza es libertad: poder elegir qué hacer con tu cuerpo hoy, y seguir eligiendo dentro de treinta años. No entreno para ganar ni para la foto. Entreno, y acompaño a entrenar, para construir capacidad para una vida más grande.</p>
+    </div>
+  </section>
+
+  <!-- ═══ TRAINING ═══ -->
+  <section class="mb-section">
+    <div class="mb-wrap">
+      <div class="mb-head" data-reveal>
+        <p class="mb-label is-accent">Training by {brand.name}</p>
+        <h2 class="mb-h2">Entrená mejor. Entendé lo que hacés. Progresá con criterio<span class="dot">.</span></h2>
+        <p class="mb-muted">Para quienes quieren un cuerpo fuerte y atlético sin pasarse dos horas en el gimnasio. Una hora bien hecha alcanza.</p>
+      </div>
+      <ul class="h-pillars" data-reveal>
+        {pilares.map((p) => (
+          <li>
+            <h3>{p.title}</h3>
+            <p class="mb-muted">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+      <a href="/training" class="mb-btn h-more">Conocer Training <Icon name="arrow-right" /></a>
+    </div>
+  </section>
+
+  <!-- ═══ SOBRE MÍ ═══ -->
+  <section class="mb-section">
+    <div class="mb-wrap h-about">
+      <div data-reveal>
+        <p class="mb-label is-accent">Sobre mí</p>
+        <h2 class="mb-h2">No vendo humo<span class="dot">.</span></h2>
+      </div>
+      <div class="mb-prose" data-reveal>
+        <p>Soy {brand.name}, entrenador personal y kinesiólogo. Durante años estuve del otro lado, gestionando gimnasios y entrenando poco y mal. Cuando salí, armé mi vida para que entrenar no se negocie: hoy entreno todos los días y acompaño a otros a hacer lo mismo, con criterio.</p>
+        <p class="mb-muted">Eso es lo que hago con vos: un plan real, para tu vida real.</p>
+        <ul class="mb-dotlist h-about-list">
+          <li>Kinesiología y masaje terapéutico</li>
+          <li>Entrenamiento de fuerza 1 a 1</li>
+          <li>{brand.city}, presencial y online</li>
+        </ul>
+        <a href="/sobre-mi" class="mb-btn h-more">Mi historia <Icon name="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="mb-section h-cta">
+    <div class="mb-wrap" data-reveal>
+      <p class="mb-label is-accent">Primer paso</p>
+      <h2 class="mb-display">Contame qué te pasa<span class="dot">.</span></h2>
+      <p class="mb-muted h-cta-text">Lo primero es saber qué querés. Contame tu objetivo o lo que te está frenando, y vemos qué plan se ajusta mejor a vos.</p>
+      <div class="h-actions">
+        <a href={cta.contame} class="mb-btn mb-btn--primary">Escribir mi consulta <Icon name="arrow-right" /></a>
+        <a href={cta.whatsapp} target="_blank" rel="noopener" class="mb-btn"><Icon name="message" /> WhatsApp {contact.whatsapp.display}</a>
+      </div>
+    </div>
+  </section>
+</MBLayout>

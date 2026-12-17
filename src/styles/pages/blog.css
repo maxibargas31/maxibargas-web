@@ -1,0 +1,19 @@
+/* ═══ BLOG — MAXI BARGAS ═══ */
+.b-title { margin: 20px 0 32px; max-width: 16ch; }
+
+.b-list { border-top: 1px solid var(--mb-line); }
+.b-item { display: grid; gap: 8px; padding-block: 28px; border-bottom: 1px solid var(--mb-line); }
+.b-item-title { font-family: var(--mb-f-display); font-size: clamp(28px, 3.4vw, 40px); line-height: 1.05; text-transform: uppercase; }
+.b-item-go { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.b-item-go svg { width: 16px; height: 16px; color: var(--mb-accent); }
+
+.b-post { max-width: 780px; }
+.b-post-title { margin: 20px 0 40px; }
+.post-content { font-size: 17px; line-height: 1.75; color: var(--mb-ink); }
+.post-content h2, .post-content h3 { font-family: var(--mb-f-display); font-weight: 400; text-transform: uppercase; line-height: 1.05; margin: 40px 0 16px; }
+.post-content h2 { font-size: clamp(28px, 3.4vw, 40px); }
+.post-content h3 { font-size: 24px; }
+.post-content p, .post-content ul, .post-content ol { margin-bottom: 18px; }
+.post-content ul, .post-content ol { padding-left: 22px; list-style: revert; }
+.post-content a { text-decoration: underline; text-decoration-color: var(--mb-accent); text-underline-offset: 4px; }
+.post-content img { border-radius: var(--mb-r-sm); margin: 32px 0; }

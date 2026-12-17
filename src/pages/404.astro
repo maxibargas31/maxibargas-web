@@ -1,0 +1,14 @@
+---
+import MBLayout from '../layouts/MBLayout.astro';
+import Icon from '../components/mb/Icon.astro';
+---
+<MBLayout title="Página no encontrada — Maxi Bargas" noindex canonical={false}>
+  <section class="mb-section">
+    <div class="mb-wrap">
+      <p class="mb-label is-accent">Error 404</p>
+      <h1 class="mb-display" style="margin:20px 0 24px">Esta página no existe<span class="dot">.</span></h1>
+      <p class="mb-muted" style="margin-bottom:32px">La página que buscás no existe o cambió de dirección.</p>
+      <a href="/" class="mb-btn mb-btn--primary">Volver al inicio <Icon name="arrow-right" /></a>
+    </div>
+  </section>
+</MBLayout>

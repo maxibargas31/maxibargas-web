@@ -1,0 +1,45 @@
+/* ═══ SOBRE MÍ — MAXI BARGAS ═══ */
+
+.s-hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; }
+.s-title { margin-top: 20px; }
+.s-intro { margin-top: 28px; }
+
+.s-manifesto { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: start; }
+.s-manifesto-title { margin-top: 20px; max-width: 14ch; }
+.s-manifesto .mb-prose { font-size: 17px; }
+
+.s-how { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+.s-how h2 { margin-top: 20px; }
+.s-how-text { margin-top: 20px; }
+
+.s-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.s-path {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: clamp(24px, 3.5vw, 40px);
+  border: 1px solid var(--mb-line);
+  border-radius: var(--mb-r);
+  background: var(--mb-bg-2);
+  transition: border-color 0.2s;
+}
+.s-path:hover { border-color: var(--mb-muted); }
+.s-dot-k4l { color: #2e8a64; }
+.s-path-go {
+  margin-top: 12px;
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.s-path-go svg { width: 16px; height: 16px; transition: transform 0.2s var(--mb-ease); }
+.s-path:hover .s-path-go svg { transform: translateX(3px); }
+
+.s-cta { border-bottom: 0; }
+.s-cta h2 { margin-bottom: 36px; }
+.s-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 860px) {
+  .s-hero-grid, .s-manifesto, .s-how, .s-paths { grid-template-columns: 1fr; }
+  .s-hero-grid .mb-photo { max-width: 460px; }
+}
+@media (max-width: 520px) {
+  .s-actions .mb-btn { width: 100%; }
+  .s-hero-grid .mb-photo { aspect-ratio: 5 / 4; }
+}

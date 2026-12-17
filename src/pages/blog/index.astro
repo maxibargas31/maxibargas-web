@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import MBLayout from '../../layouts/MBLayout.astro';
+import Icon from '../../components/mb/Icon.astro';
+import '../../styles/pages/blog.css';
+
+// noindex mientras no haya artículos (se quita solo al publicar el primero).
+// Solo artículos publicados, del más nuevo al más viejo.
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const fecha = (d: Date) => d.toLocaleDateString('es-UY', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<MBLayout title="Blog — Maxi Bargas" noindex={posts.length === 0}>
+  <section class="mb-section">
+    <div class="mb-wrap">
+      <p class="mb-label is-accent">Blog</p>
+      <h1 class="mb-display b-title">Lo que estudio, pruebo y aprendo<span class="dot">.</span></h1>
+
+      {posts.length === 0 ? (
+        <p class="mb-muted">Próximamente vas a encontrar artículos en esta sección.</p>
+      ) : (
+        <ul class="b-list">
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}`} class="b-item">
+                <span class="mb-label">{post.data.tags.join(' · ')}{post.data.tags.length ? ' · ' : ''}{fecha(post.data.date)}</span>
+                <span class="b-item-title">{post.data.title}</span>
+                <span class="mb-muted">{post.data.description}</span>
+                <span class="b-item-go">Leer <Icon name="arrow-right" /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</MBLayout>

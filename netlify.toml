@@ -1,0 +1,40 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Servicios pasó a ser la página de Kine4Life (dos caminos: Training y Kine4Life).
+[[redirects]]
+  from = "/servicios"
+  to = "/kine4life"
+  status = 301
+
+[[redirects]]
+  from = "/servicios.html"
+  to = "/kine4life"
+  status = 301
+
+# Páginas dadas de baja (17/12/2026): sus enlaces viejos van a Kine4Life.
+[[redirects]]
+  from = "/cuerpo-activo"
+  to = "/kine4life"
+  status = 301
+
+[[redirects]]
+  from = "/cuerpo-activo.html"
+  to = "/kine4life"
+  status = 301
+
+[[redirects]]
+  from = "/landing-masajes"
+  to = "/kine4life"
+  status = 301
+
+[[redirects]]
+  from = "/landing-masajes.html"
+  to = "/kine4life"
+  status = 301
+
+# Las redirecciones .html -> URL limpia del resto se agregarán después de probar el Deploy Preview.

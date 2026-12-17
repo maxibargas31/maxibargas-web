@@ -1,0 +1,52 @@
+/* ═══════════════════════════════════════════════════════
+   MAXI BARGAS — TOKENS
+   Fuente: Design System "Maxi Bargas" (claude.ai, 17/12/2026).
+   Oscuro primero: 80 % negro, 17 % blanco y gris, 3 % rojo.
+   ═══════════════════════════════════════════════════════ */
+:root {
+  /* Superficies y texto (tema oscuro) */
+  --mb-bg:        #0b0b0b;   /* surface-100 */
+  --mb-bg-2:      #161616;   /* surface-200 */
+  --mb-line:      #2a2a2a;
+  --mb-ink:       #f4f4f4;
+  --mb-muted:     #9a9a9a;
+  --mb-gris:      #8f8f8f;
+  --mb-grafito:   #1f1f1f;
+  --mb-inv:       #f4f4f4;   /* bloque invertido */
+  --mb-on-inv:    #0b0b0b;
+  --mb-inv-muted: #5c5c5c;
+
+  /* Acento: el punto rojo. Uno por pieza. */
+  --mb-accent:    #ef3a40;
+  --mb-on-accent: #0b0b0b;
+
+  /* Tipografía */
+  --mb-f-display: Anton, 'Archivo Narrow', Impact, sans-serif;
+  --mb-f-body:    Inter, system-ui, sans-serif;
+
+  /* Espacio y forma */
+  --mb-max:    1200px;
+  --mb-pad:    clamp(20px, 5vw, 48px);
+  --mb-sec:    clamp(64px, 9vw, 120px);
+  --mb-r-sm:   4px;
+  --mb-r:      8px;
+  --mb-nav-h:  68px;
+  --mb-ease:   cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Kine4Life: misma estructura y tipografía, tema claro y su verde de marca
+   (#0d4a37, el de los diseños actuales de Kine4Life) en lugar del rojo. */
+[data-theme='k4l'] {
+  --mb-bg:        #f4f4f2;
+  --mb-bg-2:      #e8e8e6;
+  --mb-line:      #d4d4d2;
+  --mb-ink:       #0b0b0b;
+  --mb-muted:     #5c5c5c;
+  --mb-gris:      #6b6b6b;
+  --mb-grafito:   #e2e0da;
+  --mb-inv:       #0d4a37;
+  --mb-on-inv:    #f3eee3;
+  --mb-inv-muted: #b9cdbf;
+  --mb-accent:    #0d4a37;
+  --mb-on-accent: #f3eee3;
+}

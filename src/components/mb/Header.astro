@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { brand, cta, navMain } from '../../config/site';
+
+const current = Astro.url.pathname.replace(/\.html$/, '');
+---
+<header class="mb-header" id="navbar">
+  <div class="mb-header-inner">
+    <a href="/" class="mb-logo" aria-label={`${brand.name}, inicio`}>{brand.name}<span class="dot">.</span></a>
+
+    <nav class="mb-nav" aria-label="Principal">
+      <ul class="mb-nav-links">
+        {navMain.map((item) => (
+          <li><a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+      <a href={cta.contame} class="mb-btn mb-btn--primary mb-btn--sm">Contame qué te pasa</a>
+      <button class="mb-burger" id="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mob-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="mb-mobnav" id="mob-nav">
+  {navMain.map((item) => <a href={item.href}>{item.label}</a>)}
+  <a href={cta.contame} class="mb-btn mb-btn--primary">Contame qué te pasa <Icon name="arrow-right" /></a>
+  <p class="mb-mobnav-foot">{brand.role} · {brand.city}</p>
+</div>

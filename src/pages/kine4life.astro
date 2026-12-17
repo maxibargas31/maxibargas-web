@@ -1,0 +1,161 @@
+---
+import MBLayout from '../layouts/MBLayout.astro';
+import Icon from '../components/mb/Icon.astro';
+import Photo from '../components/mb/Photo.astro';
+import { brand, cta, services } from '../config/site';
+import '../styles/pages/kine4life.css';
+
+const { masaje } = services;
+
+const limites = [
+  'Dolor que vuelve.',
+  'Contracturas o rigidez frecuentes.',
+  'Movimientos que empezaste a evitar.',
+  'Dejaste de entrenar.',
+  'Mejorás, pero la molestia vuelve.',
+  'Sentís que tu cuerpo ya no responde igual.',
+];
+
+const metodo = [
+  { n: '01', title: 'Evaluar', text: 'Entender dónde estás.' },
+  { n: '02', title: 'Recuperar', text: 'Volver a moverte.' },
+  { n: '03', title: 'Fortalecer', text: 'Construir capacidad.' },
+  { n: '04', title: 'Volver a hacer', text: 'Recuperar autonomía.' },
+];
+---
+<MBLayout
+  theme="k4l"
+  title={`Kine4Life — Kinesiología y masaje terapéutico en ${brand.consultorio} · ${brand.name}`}
+  description={`Kinesiología, masaje terapéutico y ejercicio para el dolor que vuelve. Consultorio en ${brand.consultorio} y atención a domicilio en ${brand.city}.`}
+>
+  <!-- ═══ HERO ═══ -->
+  <section class="mb-section k-hero">
+    <div class="mb-wrap k-hero-grid">
+      <div data-reveal>
+        <p class="mb-label is-accent">{brand.method} by {brand.name}</p>
+        <h1 class="mb-display k-title">Tu cuerpo puede volver a hacer más<span class="dot">.</span></h1>
+        <p class="mb-lead k-lead">Si el dolor, la rigidez o una limitación están condicionando lo que hacés, trabajamos para que recuperes movimiento, fuerza y confianza.</p>
+        <div class="k-actions">
+          <a href={cta.evaluacion} target="_blank" rel="noopener" class="mb-btn mb-btn--primary">Quiero una evaluación <Icon name="arrow-right" /></a>
+          <a href={cta.contame} class="mb-btn">Contame qué te pasa</a>
+        </div>
+        <ul class="k-meta">
+          <li>Consultorio en {brand.consultorio}</li>
+          <li>A domicilio</li>
+          <li>1 a 1</li>
+        </ul>
+      </div>
+      <Photo label="El consultorio · atención real" />
+    </div>
+  </section>
+
+  <!-- ═══ IDENTIFICACIÓN ═══ -->
+  <section class="mb-section">
+    <div class="mb-wrap k-ident">
+      <div data-reveal>
+        <p class="mb-label is-accent">¿Te pasa?</p>
+        <h2 class="mb-h2">¿Sentís que tu cuerpo te está empezando a limitar<span class="dot">?</span></h2>
+      </div>
+      <div data-reveal>
+        <ul class="mb-dotlist">
+          {limites.map((l) => <li>{l}</li>)}
+        </ul>
+        <p class="k-ident-close">El problema no es solamente cuánto te duele. <strong>También importa cuánto está afectando lo que podés hacer.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FORMAS DE EMPEZAR ═══ -->
+  <section class="mb-section" id="empezar">
+    <div class="mb-wrap">
+      <div class="mb-head" data-reveal>
+        <p class="mb-label is-accent">Cómo podemos empezar</p>
+        <h2 class="mb-h2">Distintas formas de empezar, un mismo objetivo<span class="dot">.</span></h2>
+      </div>
+      <div class="k-options">
+        <article class="k-option" data-reveal>
+          <p class="mb-label">01 · Recomendado para empezar</p>
+          <h3 class="mb-h2">Evaluación inicial</h3>
+          <p class="k-option-sub">Entender antes de intervenir.</p>
+          <p class="mb-muted">Hablamos de tu historia, qué te está pasando y qué te gustaría volver a hacer. Evaluamos movimiento, movilidad, fuerza y tolerancia para definir el mejor próximo paso.</p>
+          <a href={cta.evaluacion} target="_blank" rel="noopener" class="mb-btn mb-btn--primary">Quiero una evaluación <Icon name="arrow-right" /></a>
+        </article>
+
+        <article class="k-option" data-reveal>
+          <p class="mb-label">02 · Sesión puntual</p>
+          <h3 class="mb-h2">{masaje.name}</h3>
+          <p class="k-option-sub">Aliviar tensión, rigidez y sobrecarga.</p>
+          <p class="mb-muted">Una sesión individual para disminuir molestias musculares. Puede ser puntual o parte de un proceso más amplio.</p>
+          <dl class="k-facts">
+            <div><dt>Duración</dt><dd>{masaje.duration}</dd></div>
+            <div><dt>Valor</dt><dd>{masaje.price}</dd></div>
+          </dl>
+          <a href={masaje.booking} target="_blank" rel="noopener" class="mb-btn">Reservar masaje <Icon name="arrow-right" /></a>
+        </article>
+
+        <article class="k-option k-option--inv" data-reveal>
+          <p class="mb-label">03 · Proceso</p>
+          <h3 class="mb-h2">Proceso {brand.method}</h3>
+          <p class="k-option-sub">Tratamiento + movimiento + progresión.</p>
+          <p class="mb-muted">Para quien necesita algo más que una sesión aislada. Integramos terapia manual, ejercicio y progresión física según tu punto de partida y tus objetivos.</p>
+          <a href={cta.procesoKine} target="_blank" rel="noopener" class="mb-btn">Quiero saber más <Icon name="arrow-right" /></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MÉTODO ═══ -->
+  <section class="mb-section">
+    <div class="mb-wrap">
+      <div class="mb-head" data-reveal>
+        <p class="mb-label is-accent">El método</p>
+        <h2 class="mb-h2">Evaluar, recuperar, fortalecer, volver a hacer<span class="dot">.</span></h2>
+        <p class="mb-muted">No todas las personas recorren el proceso de la misma manera. El plan se adapta a tu situación, evolución y objetivos.</p>
+      </div>
+      <ol class="mb-steps" data-reveal>
+        {metodo.map((s) => (
+          <li class="mb-step">
+            <span class="mb-step-n" aria-hidden="true">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══ FRASE ═══ -->
+  <section class="mb-section mb-inv">
+    <div class="mb-wrap" data-reveal>
+      <p class="mb-label">Kine4Life</p>
+      <p class="mb-h2 k-quote">El objetivo no es que dependas del tratamiento. Es que cada vez dependas menos de él.</p>
+    </div>
+  </section>
+
+  <!-- ═══ PUENTE A TRAINING ═══ -->
+  <section class="mb-section">
+    <div class="mb-wrap k-bridge" data-reveal>
+      <div>
+        <p class="mb-label is-accent">Y después</p>
+        <h2 class="mb-h2">Después del dolor, se entrena<span class="dot">.</span></h2>
+      </div>
+      <div>
+        <p class="mb-muted">Cuando el dolor deja de frenarte, el siguiente paso es construir capacidad para que no vuelva. Ahí sigue Training: entrenamiento 1 a 1 de una hora, con el mismo criterio.</p>
+        <a href="/training" class="mb-btn">Conocer Training <Icon name="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="mb-section k-cta">
+    <div class="mb-wrap" data-reveal>
+      <p class="mb-label is-accent">Primer paso</p>
+      <h2 class="mb-display">Contame qué te pasa<span class="dot">.</span></h2>
+      <p class="mb-muted k-cta-text">No necesitás saber qué tratamiento necesitás ni tener un diagnóstico para escribirme.</p>
+      <div class="k-actions">
+        <a href={cta.contame} class="mb-btn mb-btn--primary">Escribir mi consulta <Icon name="arrow-right" /></a>
+        <a href={cta.whatsapp} target="_blank" rel="noopener" class="mb-btn"><Icon name="message" /> Hablar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</MBLayout>
