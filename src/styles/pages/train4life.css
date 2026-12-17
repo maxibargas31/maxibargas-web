@@ -46,3 +46,5 @@
   .t-actions .mb-btn { width: 100%; }
   .t-hero-grid .mb-photo { aspect-ratio: 5 / 4; }
 }
+/* Excepción de marca: el rojo va en la frase diferencial, no en el punto */
+.t-title .t-accent { color: var(--mb-accent); }
