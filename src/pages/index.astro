@@ -6,6 +6,14 @@ import { brand, contact, cta } from '../config/site';
 import fotoHome from '../assets/photos/entrenando-peso-muerto.jpg';
 import '../styles/pages/home.css';
 
+// Los cuatro motivos por los que alguien llega (estética, capacidad, longevidad, lesiones).
+const motivos = [
+  { n: '01', title: 'Verte mejor', text: 'Te mirás al espejo y no te sentís cómodo con lo que ves.' },
+  { n: '02', title: 'Rendir más', text: 'Te falta aire en una escalera, en la cancha o jugando con tus hijos.' },
+  { n: '03', title: 'Llegar bien a los 70', text: 'Querés seguir cargando, corriendo y valiéndote por tu cuenta dentro de treinta años.' },
+  { n: '04', title: 'Entrenar sin lesiones', text: 'Cada vez que retomás, algo te duele y volvés a dejar.' },
+];
+
 const metodo = [
   { n: '01', title: 'Evaluar', text: 'Entender dónde estás.' },
   { n: '02', title: 'Recuperar', text: 'Volver a moverte sin miedo.' },
@@ -38,6 +46,27 @@ const pilares = [
         </ul>
       </div>
       <Photo label="Maxi entrenando" src={fotoHome} alt={`${brand.name} entrenando peso muerto en el gimnasio`} priority />
+    </div>
+  </section>
+
+  <!-- ═══ EL PROBLEMA: la deriva y los motivos ═══ -->
+  <section class="mb-section h-drift">
+    <div class="mb-wrap">
+      <div class="h-drift-head" data-reveal>
+        <p class="mb-label is-accent">¿Te pasa?</p>
+        <h2 class="mb-h2">¿Cuándo fue la última vez que corriste a toda velocidad<span class="dot">?</span></h2>
+        <p class="mb-lead h-drift-lead">Nadie deja de moverse de un día para el otro. Se afloja de a poco: una semana sin entrenar, una molestia que no se va, una comida a las apuradas. Hasta que algo que antes era fácil empieza a costar.</p>
+      </div>
+      <ul class="h-motives" data-reveal>
+        {motivos.map((m) => (
+          <li class="h-motive">
+            <span class="h-motive-n" aria-hidden="true">{m.n}</span>
+            <h3>{m.title}</h3>
+            <p class="mb-muted">{m.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="h-drift-close" data-reveal>Cualquiera sea tu motivo, vale. El camino es el mismo: <strong>construir capacidad<span class="dot">.</span></strong></p>
     </div>
   </section>
 
