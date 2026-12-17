@@ -4,6 +4,8 @@
 import SEO from '../components/layout/SEO.astro';
 import Header from '../components/mb/Header.astro';
 import Footer from '../components/mb/Footer.astro';
+import Icon from '../components/mb/Icon.astro';
+import { contact, cta } from '../config/site';
 import '../styles/mb/tokens.css';
 import '../styles/mb/base.css';
 
@@ -40,6 +42,7 @@ const { theme = 'dark', ...props } = Astro.props;
     <slot />
   </main>
   <Footer />
+  <a href={cta.whatsapp} target="_blank" rel="noopener" class="mb-wa-float" aria-label={`Escribir por WhatsApp al ${contact.whatsapp.display}`}><Icon name="message" /></a>
 
   <script>
     import '../scripts/nav';

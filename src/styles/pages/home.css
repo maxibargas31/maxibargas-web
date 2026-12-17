@@ -48,11 +48,6 @@
 /* Filosofía */
 .h-quote { max-width: 24ch; margin-top: 20px; }
 
-/* Training */
-.h-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.h-pillars li { border-top: 2px solid var(--mb-line); padding-top: 20px; }
-.h-pillars li:first-child { border-top-color: var(--mb-accent); }
-.h-pillars h3 { font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
 .h-more { margin-top: 40px; }
 
 /* Sobre mí */
@@ -68,11 +63,9 @@
 @media (max-width: 860px) {
   .h-hero-grid, .h-paths, .h-about { grid-template-columns: 1fr; }
   .h-hero-grid .mb-photo { max-width: 460px; }
-  .h-pillars { grid-template-columns: 1fr 1fr; }
   .h-path { min-height: 0; }
 }
 @media (max-width: 520px) {
-  .h-pillars { grid-template-columns: 1fr; }
   .h-actions .mb-btn { width: 100%; }
   .h-hero-grid .mb-photo { aspect-ratio: 5 / 4; }
 }

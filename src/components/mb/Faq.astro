@@ -1,0 +1,24 @@
+---
+/* Preguntas frecuentes (desplegables nativos, accesibles sin JavaScript). */
+interface Props {
+  items: { q: string; a: string }[];
+  title?: string;
+}
+const { items, title = 'Preguntas frecuentes' } = Astro.props;
+---
+<section class="mb-section">
+  <div class="mb-wrap mb-faq">
+    <div class="mb-faq-head" data-reveal>
+      <p class="mb-label is-accent">Dudas</p>
+      <h2 class="mb-h2">{title}<span class="dot">.</span></h2>
+    </div>
+    <div class="mb-faq-list" data-reveal>
+      {items.map((it) => (
+        <details>
+          <summary>{it.q}</summary>
+          <p>{it.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

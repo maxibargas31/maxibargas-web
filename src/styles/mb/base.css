@@ -304,3 +304,50 @@ main[data-theme] { background: var(--mb-bg); color: var(--mb-ink); }
 .mb-photo.has-img::before { content: none; }
 .mb-photo.has-img picture,
 .mb-photo.has-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ═══ PREGUNTAS FRECUENTES ═══ */
+.mb-faq { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: start; }
+.mb-faq-head .mb-h2 { margin-top: 20px; }
+.mb-faq-list { border-top: 1px solid var(--mb-line); }
+.mb-faq-list details { border-bottom: 1px solid var(--mb-line); }
+.mb-faq-list summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 20px 0;
+  font-size: 17px; font-weight: 600;
+}
+.mb-faq-list summary::-webkit-details-marker { display: none; }
+.mb-faq-list summary::after {
+  content: '+';
+  flex: none;
+  font-family: var(--mb-f-display);
+  font-size: 26px; line-height: 1;
+  color: var(--mb-accent);
+  transition: transform 0.2s var(--mb-ease);
+}
+.mb-faq-list details[open] summary::after { transform: rotate(45deg); }
+.mb-faq-list details p { padding: 0 0 22px; color: var(--mb-muted); max-width: 60ch; }
+@media (max-width: 860px) { .mb-faq { grid-template-columns: 1fr; gap: 24px; } }
+
+/* ═══ PÁGINAS LEGALES ═══ */
+.mb-legal { max-width: 760px; }
+.mb-legal .mb-h1 { margin: 20px 0 12px; }
+.mb-legal h2 { font-size: 18px; font-weight: 600; margin: 40px 0 12px; }
+.mb-legal p, .mb-legal li { color: var(--mb-ink); opacity: 0.88; max-width: 64ch; }
+.mb-legal p + p { margin-top: 12px; }
+.mb-legal ul { list-style: disc; padding-left: 22px; display: grid; gap: 8px; }
+.mb-legal a { text-decoration: underline; text-decoration-color: var(--mb-accent); text-underline-offset: 3px; }
+
+/* ═══ BOTÓN FIJO DE WHATSAPP (celular) ═══ */
+.mb-wa-float {
+  position: fixed; right: 16px; bottom: 16px; z-index: 900;
+  display: none;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: #ef3a40; color: #0b0b0b;
+  align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.mb-wa-float svg { width: 26px; height: 26px; }
+@media (max-width: 860px) { .mb-wa-float { display: inline-flex; } }

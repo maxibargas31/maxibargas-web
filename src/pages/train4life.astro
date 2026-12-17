@@ -2,9 +2,10 @@
 import MBLayout from '../layouts/MBLayout.astro';
 import Icon from '../components/mb/Icon.astro';
 import Photo from '../components/mb/Photo.astro';
+import Faq from '../components/mb/Faq.astro';
 import { brand, cta } from '../config/site';
 import fotoTraining from '../assets/photos/training-sentadilla.jpg';
-import '../styles/pages/training.css';
+import '../styles/pages/train4life.css';
 // Oferta según Plan maestro 2027 V3. Los precios son de referencia y no se publican.
 
 const incluye = [
@@ -21,6 +22,15 @@ const pasos = [
   { n: '04', title: 'Reevaluar', text: 'Cada cuatro semanas comparamos con el inicio y ajustamos.' },
 ];
 
+const faq = [
+  { q: '¿Necesito experiencia previa?', a: 'No. Empezamos desde tu punto de partida, sea cual sea, y la carga sube a medida que tu cuerpo responde.' },
+  { q: '¿Y si tengo una molestia o una lesión?', a: 'Primero evaluamos. Si hace falta, empezamos por Kine4Life y, cuando el dolor deja de frenarte, pasamos a entrenar.' },
+  { q: '¿Cuántas veces por semana se entrena?', a: 'En el presencial, dos sesiones de 60 minutos por semana, con un control semanal y una reevaluación cada cuatro semanas.' },
+  { q: '¿Incluye un plan de alimentación?', a: 'Incluye educación y hábitos de alimentación adaptados a tu rutina. Si necesitás un plan nutricional específico, te derivo a un profesional.' },
+  { q: '¿Cuánto cuesta?', a: 'Depende de la modalidad. Escribime y te paso la información completa.' },
+  { q: '¿Dónde se entrena?', a: 'El presencial es en el mini gym, en Ciudad de la Costa. El online es para quien está lejos o prefiere entrenar por su cuenta con guía.' },
+];
+
 const paraQuien = [
   'Entrenabas y dejaste.',
   'No estás conforme con cómo te ves o te sentís.',
@@ -30,18 +40,18 @@ const paraQuien = [
 ];
 ---
 <MBLayout
-  title={`Training — ${brand.name} · Entrenamiento 1 a 1 en una hora`}
+  title={`${brand.train} — ${brand.name} · Entrenamiento 1 a 1 en una hora`}
   description="Entrenamiento 1 a 1 de una hora: fuerza, músculo y conditioning, con alimentación, hábitos y seguimiento. Presencial en Ciudad de la Costa y online."
 >
   <!-- ═══ HERO ═══ -->
   <section class="mb-section t-hero">
     <div class="mb-wrap t-hero-grid">
       <div data-reveal>
-        <p class="mb-label is-accent">Training by {brand.name}</p>
+        <p class="mb-label is-accent">{brand.train} by {brand.name}</p>
         <h1 class="mb-display t-title">Entrená mejor. Entendé lo que hacés. Progresá con criterio<span class="dot">.</span></h1>
         <p class="mb-lead t-lead">Para quienes quieren un cuerpo fuerte y atlético sin pasarse dos horas en el gimnasio.</p>
         <div class="t-actions">
-          <a href={cta.training} target="_blank" rel="noopener" class="mb-btn mb-btn--primary">Quiero empezar <Icon name="arrow-right" /></a>
+          <a href={cta.empezarTrain} class="mb-btn mb-btn--primary">Quiero empezar <Icon name="arrow-right" /></a>
           <a href="#como" class="mb-btn">Cómo funciona</a>
         </div>
       </div>
@@ -136,13 +146,15 @@ const paraQuien = [
     </div>
   </section>
 
+  <Faq items={faq} />
+
   <!-- ═══ CTA ═══ -->
   <section class="mb-section t-cta">
     <div class="mb-wrap" data-reveal>
       <p class="mb-display">Lo difícil no es entrenar. Es sostenerlo<span class="dot">.</span></p>
       <div class="t-actions">
-        <a href={cta.training} target="_blank" rel="noopener" class="mb-btn mb-btn--primary">Quiero empezar <Icon name="arrow-right" /></a>
-        <a href={cta.contame} class="mb-btn">Contame qué te pasa</a>
+        <a href={cta.empezarTrain} class="mb-btn mb-btn--primary">Quiero empezar <Icon name="arrow-right" /></a>
+        <a href={cta.training} target="_blank" rel="noopener" class="mb-btn"><Icon name="message" /> Escribime por WhatsApp</a>
       </div>
     </div>
   </section>

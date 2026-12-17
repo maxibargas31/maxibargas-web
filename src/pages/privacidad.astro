@@ -1,0 +1,43 @@
+---
+/* Política de privacidad — BORRADOR.
+   TODO(LEGAL): revisar con un profesional antes de publicar en producción (Ley 18.331 de protección de datos). */
+import MBLayout from '../layouts/MBLayout.astro';
+import { brand, contact } from '../config/site';
+---
+<MBLayout
+  title={`Política de privacidad — ${brand.name}`}
+  description={`Cómo ${brand.name} trata los datos que dejás en el formulario de consulta.`}
+>
+  <article class="mb-section" style="border-bottom:0">
+    <div class="mb-wrap mb-legal">
+      <p class="mb-label is-accent">Privacidad</p>
+      <h1 class="mb-h1">Política de privacidad<span class="dot">.</span></h1>
+      <p class="mb-muted">Última actualización: 17 de diciembre de 2026.</p>
+
+      <h2>Quién es responsable</h2>
+      <p>{brand.name}, {brand.role.toLowerCase()}, con actividad en {brand.city}, {brand.country}. Contacto: <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+
+      <h2>Qué datos se recogen</h2>
+      <p>Cuando completás el formulario de consulta: nombre, email, WhatsApp (opcional), lo que contás sobre lo que te pasa y lo que querés lograr, cómo preferís que te contacte y tus elecciones de consentimiento. Lo que contás puede incluir información de salud, que la ley considera un dato sensible: por eso solo se usa con tu consentimiento expreso.</p>
+
+      <h2>Para qué se usan</h2>
+      <ul>
+        <li>Responder tu consulta y contactarte en relación con ella.</li>
+        <li>Si marcás la casilla opcional, enviarte ocasionalmente contenidos sobre movimiento, salud y entrenamiento. Podés darte de baja cuando quieras.</li>
+      </ul>
+      <p>No se venden ni se ceden a terceros con fines comerciales.</p>
+
+      <h2>Dónde se guardan</h2>
+      <p>Los envíos del formulario se reciben a través de Netlify, el servicio que aloja este sitio, que puede guardarlos en servidores fuera de Uruguay. Solo {brand.name} tiene acceso a ellos.</p>
+
+      <h2>Cuánto tiempo</h2>
+      <p>Mientras sea necesario para responder tu consulta y, si empezás a trabajar conmigo, mientras dure ese trabajo. Después se eliminan, salvo que una obligación legal exija conservarlos.</p>
+
+      <h2>Tus derechos</h2>
+      <p>Podés pedir en cualquier momento acceder a tus datos, corregirlos o eliminarlos, y retirar tu consentimiento, escribiendo a <a href={`mailto:${contact.email}`}>{contact.email}</a>. Si considerás que tus derechos no fueron respetados, podés recurrir a la Unidad Reguladora y de Control de Datos Personales (URCDP).</p>
+
+      <h2>Importante</h2>
+      <p>El formulario no sustituye una evaluación profesional ni está pensado para urgencias médicas.</p>
+    </div>
+  </article>
+</MBLayout>

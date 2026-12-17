@@ -13,6 +13,7 @@ export const brand = {
   role: 'Entrenador personal y kinesiólogo',
   promise: 'Te ayudo a ponerte fuerte y en forma con una hora de entrenamiento, una alimentación que puedas sostener, hábitos saludables y una mentalidad que te hace constante.',
   method: 'Kine4Life',
+  train: 'Train4Life',
   consultorio: 'Solymar',
   city: 'Ciudad de la Costa',
   country: 'Uruguay',
@@ -38,7 +39,7 @@ export function whatsappLink(message?: string): string {
 /** Mensajes predefinidos de WhatsApp. */
 export const whatsappMessages = {
   evaluacionInicial: 'Hola Maxi, quiero coordinar una evaluación inicial.',
-  trainingInfo: 'Hola Maxi, quiero empezar a entrenar con vos.',
+  trainingInfo: 'Hola Maxi, quiero info sobre Train4Life.',
   procesoKine4life: 'Hola Maxi, quiero saber más sobre el Proceso Kine4Life.',
 } as const;
 
@@ -68,7 +69,7 @@ export const seo = {
 /* ── NAVEGACIÓN ── */
 // Menú principal: los dos caminos primero. Blog fuera del menú hasta que tenga artículos.
 export const navMain = [
-  { label: 'Training', href: '/training' },
+  { label: 'Train4Life', href: '/train4life' },
   { label: 'Kine4Life', href: '/kine4life' },
   { label: 'Sobre mí', href: '/sobre-mi' },
   { label: 'Contacto', href: '/contacto' },
@@ -78,6 +79,9 @@ export const navMain = [
 export const cta = {
   // CTA principal de la marca: la persona no necesita saber qué servicio busca.
   contame: '/contacto#contame',
+  // Formulario con el interés ya elegido
+  empezarTrain: '/contacto?interes=train4life#contame',
+  empezarKine: '/contacto?interes=kine4life#contame',
   whatsapp: whatsappLink(),
   training: whatsappLink(whatsappMessages.trainingInfo),
   // No existe todavía un evento de Calendly para evaluación: por ahora va a WhatsApp.

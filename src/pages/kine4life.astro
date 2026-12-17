@@ -2,10 +2,21 @@
 import MBLayout from '../layouts/MBLayout.astro';
 import Icon from '../components/mb/Icon.astro';
 import Photo from '../components/mb/Photo.astro';
+import Faq from '../components/mb/Faq.astro';
 import { brand, cta, services } from '../config/site';
 import '../styles/pages/kine4life.css';
 
 const { masaje } = services;
+
+// Objeciones del avatar Kine4Life V2.1 (Notion), respondidas sin prometer resultados.
+const faq = [
+  { q: '¿Cuántas sesiones voy a necesitar?', a: 'Depende de tu caso. Después de la evaluación te digo qué espero y en qué plazos, sin prometerte resultados que no dependen de mí.' },
+  { q: '¿Necesito saber qué tengo o traer un diagnóstico?', a: 'No hace falta para escribirme. Si tenés estudios, traelos. Y si algo excede lo que puedo hacer, te derivo.' },
+  { q: '¿Atendés a domicilio?', a: 'Sí, en Ciudad de la Costa y Montevideo. También atiendo en el consultorio de Solymar.' },
+  { q: '¿Cuánto dura y cuánto sale una sesión?', a: `El masaje terapéutico dura ${masaje.duration} y sale ${masaje.price}. Para la evaluación o el proceso completo, escribime y te paso la información.` },
+  { q: 'Ya probé de todo y el dolor vuelve. ¿Por qué esto sería distinto?', a: 'Porque no empezamos por un tratamiento: empezamos por evaluar qué te está pasando y qué te está limitando. Y después de aliviar, se entrena, para que el cuerpo tenga capacidad y la molestia no vuelva tan fácil.' },
+  { q: '¿Y si solo quiero un masaje?', a: 'Perfecto, se puede reservar directo. Si en la sesión veo que te serviría otra cosa, te lo digo; la decisión es tuya.' },
+];
 
 const limites = [
   'Dolor que vuelve.',
@@ -37,7 +48,7 @@ const metodo = [
         <p class="mb-lead k-lead">Si el dolor, la rigidez o una limitación están condicionando lo que hacés, trabajamos para que recuperes movimiento, fuerza y confianza.</p>
         <div class="k-actions">
           <a href={cta.evaluacion} target="_blank" rel="noopener" class="mb-btn mb-btn--primary">Quiero una evaluación <Icon name="arrow-right" /></a>
-          <a href={cta.contame} class="mb-btn">Contame qué te pasa</a>
+          <a href={cta.empezarKine} class="mb-btn">Contame qué te pasa</a>
         </div>
         <ul class="k-meta">
           <li>Consultorio en {brand.consultorio}</li>
@@ -124,14 +135,6 @@ const metodo = [
     </div>
   </section>
 
-  <!-- ═══ FRASE ═══ -->
-  <section class="mb-section mb-inv">
-    <div class="mb-wrap" data-reveal>
-      <p class="mb-label">Kine4Life</p>
-      <p class="mb-h2 k-quote">El objetivo no es que dependas del tratamiento. Es que cada vez dependas menos de él.</p>
-    </div>
-  </section>
-
   <!-- ═══ PUENTE A TRAINING ═══ -->
   <section class="mb-section">
     <div class="mb-wrap k-bridge" data-reveal>
@@ -140,11 +143,13 @@ const metodo = [
         <h2 class="mb-h2">Después del dolor, se entrena<span class="dot">.</span></h2>
       </div>
       <div>
-        <p class="mb-muted">Cuando el dolor deja de frenarte, el siguiente paso es construir capacidad para que no vuelva. Ahí sigue Training: entrenamiento 1 a 1 de una hora, con el mismo criterio.</p>
-        <a href="/training" class="mb-btn">Conocer Training <Icon name="arrow-right" /></a>
+        <p class="mb-muted">Cuando el dolor deja de frenarte, el siguiente paso es construir capacidad para que no vuelva. Ahí sigue Train4Life: entrenamiento 1 a 1 de una hora, con el mismo criterio.</p>
+        <a href="/train4life" class="mb-btn">Conocer {brand.train} <Icon name="arrow-right" /></a>
       </div>
     </div>
   </section>
+
+  <Faq items={faq} />
 
   <!-- ═══ CTA ═══ -->
   <section class="mb-section k-cta">
@@ -153,7 +158,7 @@ const metodo = [
       <h2 class="mb-display">Contame qué te pasa<span class="dot">.</span></h2>
       <p class="mb-muted k-cta-text">No necesitás saber qué tratamiento necesitás ni tener un diagnóstico para escribirme.</p>
       <div class="k-actions">
-        <a href={cta.contame} class="mb-btn mb-btn--primary">Escribir mi consulta <Icon name="arrow-right" /></a>
+        <a href={cta.empezarKine} class="mb-btn mb-btn--primary">Escribir mi consulta <Icon name="arrow-right" /></a>
         <a href={cta.whatsapp} target="_blank" rel="noopener" class="mb-btn"><Icon name="message" /> Hablar por WhatsApp</a>
       </div>
     </div>

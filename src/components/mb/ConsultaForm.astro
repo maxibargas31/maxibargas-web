@@ -46,7 +46,7 @@ const SUBJECT = '[K4L Consulta] Nueva consulta desde la web';
   <fieldset class="k-field k-choice">
     <legend>¿Qué te interesa? <span class="k-opt">(opcional)</span></legend>
     <div class="k-choice-options">
-      <label class="k-pill"><input type="radio" name="interes" value="training" /><span>Training</span></label>
+      <label class="k-pill"><input type="radio" name="interes" value="train4life" /><span>Train4Life</span></label>
       <label class="k-pill"><input type="radio" name="interes" value="kine4life" /><span>Kine4Life</span></label>
       <label class="k-pill"><input type="radio" name="interes" value="no-se" /><span>No sé todavía</span></label>
     </div>
@@ -73,7 +73,7 @@ const SUBJECT = '[K4L Consulta] Nueva consulta desde la web';
   <div class="k-checks">
     <label class="k-check">
       <input type="checkbox" name="consentimiento_consulta" value="si" required />
-      <span>Acepto que {brand.name} utilice la información que proporciono para responder mi consulta y contactarme en relación con ella.</span>
+      <span>Acepto que {brand.name} utilice la información que proporciono para responder mi consulta y contactarme en relación con ella, según la <a href="/privacidad" class="k-link">política de privacidad</a>.</span>
     </label>
     <label class="k-check">
       <input type="checkbox" name="consentimiento_contenidos" value="si" />
@@ -98,6 +98,13 @@ const SUBJECT = '[K4L Consulta] Nueva consulta desde la web';
   const form = document.getElementById('form-consulta') as HTMLFormElement | null;
 
   if (form) {
+    // Marca el interés si se llega con ?interes=train4life o ?interes=kine4life
+    const interes = new URLSearchParams(location.search).get('interes');
+    if (interes) {
+      const radio = form.querySelector<HTMLInputElement>(`input[name="interes"][value="${CSS.escape(interes)}"]`);
+      if (radio) radio.checked = true;
+    }
+
     const ok = form.querySelector<HTMLElement>('[data-status="ok"]');
     const error = form.querySelector<HTMLElement>('[data-status="error"]');
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');

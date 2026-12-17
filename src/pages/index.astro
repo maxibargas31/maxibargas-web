@@ -15,19 +15,6 @@ const motivos = [
   { n: '04', title: 'Pensás en el después', text: 'Querés llegar a los 60 o a los 70 haciendo lo que te gusta, sin depender de nadie.' },
 ];
 
-const metodo = [
-  { n: '01', title: 'Evaluar', text: 'Entender dónde estás.' },
-  { n: '02', title: 'Recuperar', text: 'Volver a moverte sin miedo.' },
-  { n: '03', title: 'Fortalecer', text: 'Construir capacidad.' },
-  { n: '04', title: 'Volver a hacer', text: 'Lo que querés, sin que el cuerpo te frene.' },
-];
-
-const pilares = [
-  { title: 'Entrenamiento', text: 'Fuerza, músculo y conditioning en una hora.' },
-  { title: 'Alimentación', text: 'En base a lo que te gusta y lo que te nutre, adaptada a tu rutina.' },
-  { title: 'Hábitos', text: 'Hábitos saludables que te acercan a lo que querés lograr.' },
-  { title: 'Seguimiento', text: 'Medimos y ajustamos con datos.' },
-];
 ---
 <MBLayout schema>
   <!-- ═══ HERO ═══ -->
@@ -83,10 +70,10 @@ const pilares = [
       <div class="h-paths">
         <article class="h-path" data-reveal>
           <p class="mb-label">Quiero entrenar</p>
-          <h3 class="mb-h1">Training<span class="dot">.</span></h3>
-          <p class="mb-muted">Entrenamiento de una hora: fuerza, músculo y conditioning, con plan propio, alimentación y seguimiento.</p>
+          <h3 class="mb-h1">{brand.train}<span class="dot">.</span></h3>
+          <p class="mb-muted">Entrenamiento 1 a 1 de una hora: fuerza, músculo y conditioning, con alimentación, hábitos y seguimiento.</p>
           <ul class="h-tags"><li>Presencial en el mini gym</li><li>Online</li><li>Seguimiento</li></ul>
-          <a href="/training" class="mb-btn">Conocer Training <Icon name="arrow-right" /></a>
+          <a href="/train4life" class="mb-btn">Conocer {brand.train} <Icon name="arrow-right" /></a>
         </article>
 
         <article class="h-path h-path--k4l" data-reveal>
@@ -100,51 +87,12 @@ const pilares = [
     </div>
   </section>
 
-  <!-- ═══ MÉTODO ═══ -->
-  <section class="mb-section">
-    <div class="mb-wrap">
-      <div class="mb-head" data-reveal>
-        <p class="mb-label is-accent">El método</p>
-        <h2 class="mb-h2">Cómo trabajamos<span class="dot">.</span></h2>
-      </div>
-      <ol class="mb-steps" data-reveal>
-        {metodo.map((s) => (
-          <li class="mb-step">
-            <span class="mb-step-n" aria-hidden="true">{s.n}</span>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
   <!-- ═══ FILOSOFÍA ═══ -->
   <section class="mb-section mb-inv">
     <div class="mb-wrap" data-reveal>
       <p class="mb-label">Filosofía</p>
       <p class="mb-h2 h-quote">Entrenar para ser capaz<span class="dot">.</span></p>
       <p class="h-quote-text">La fuerza es libertad: poder elegir qué hacer con tu cuerpo hoy, y seguir eligiendo dentro de treinta años. No entreno para ganar ni para la foto. Entreno, y acompaño a entrenar, para construir capacidad para una vida más grande.</p>
-    </div>
-  </section>
-
-  <!-- ═══ TRAINING ═══ -->
-  <section class="mb-section">
-    <div class="mb-wrap">
-      <div class="mb-head" data-reveal>
-        <p class="mb-label is-accent">Training by {brand.name}</p>
-        <h2 class="mb-h2">Entrená mejor. Entendé lo que hacés. Progresá con criterio<span class="dot">.</span></h2>
-        <p class="mb-muted">Para quienes quieren un cuerpo fuerte y atlético sin pasarse dos horas en el gimnasio. Una hora bien hecha alcanza.</p>
-      </div>
-      <ul class="h-pillars" data-reveal>
-        {pilares.map((p) => (
-          <li>
-            <h3>{p.title}</h3>
-            <p class="mb-muted">{p.text}</p>
-          </li>
-        ))}
-      </ul>
-      <a href="/training" class="mb-btn h-more">Conocer Training <Icon name="arrow-right" /></a>
     </div>
   </section>
 

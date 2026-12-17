@@ -37,4 +37,15 @@
   to = "/kine4life"
   status = 301
 
+# Training pasó a llamarse Train4Life.
+[[redirects]]
+  from = "/training"
+  to = "/train4life"
+  status = 301
+
+[[redirects]]
+  from = "/training.html"
+  to = "/train4life"
+  status = 301
+
 # Las redirecciones .html -> URL limpia del resto se agregarán después de probar el Deploy Preview.

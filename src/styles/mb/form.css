@@ -109,3 +109,5 @@
   text-transform: none;
   color: var(--mb-ink);
 }
+
+.k-check .k-link { text-decoration: underline; text-decoration-color: var(--mb-accent); text-underline-offset: 3px; }
