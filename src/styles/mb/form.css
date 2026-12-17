@@ -1,0 +1,111 @@
+/* ═══════════════════════════════════════════════════════
+   FORMULARIO DE CONSULTA — lo importa ConsultaForm.astro
+   Usa los tokens de la marca (oscuro; claro en Kine4Life).
+   ═══════════════════════════════════════════════════════ */
+
+.k-form {
+  background: var(--mb-bg-2);
+  border: 1px solid var(--mb-line);
+  border-radius: var(--mb-r);
+  padding: clamp(20px, 4vw, 36px);
+  display: grid; gap: 20px;
+}
+.k-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.k-field { display: grid; gap: 8px; border: 0; min-width: 0; }
+.k-field label,
+.k-field legend {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mb-muted);
+}
+.k-opt { letter-spacing: 0.08em; text-transform: none; font-weight: 400; }
+
+.k-field input,
+.k-field textarea {
+  width: 100%;
+  padding: 13px 14px;
+  font-size: 16px;
+  color: var(--mb-ink);
+  background: var(--mb-bg);
+  border: 1px solid var(--mb-line);
+  border-radius: var(--mb-r-sm);
+  transition: border-color 0.2s;
+}
+.k-field textarea { resize: vertical; min-height: 52px; line-height: 1.5; }
+.k-field input::placeholder,
+.k-field textarea::placeholder { color: var(--mb-gris); opacity: 0.8; }
+.k-field input:hover,
+.k-field textarea:hover { border-color: var(--mb-muted); }
+.k-field input:focus,
+.k-field textarea:focus { outline: none; border-color: var(--mb-accent); }
+
+.k-choice legend { margin-bottom: 8px; }
+.k-choice-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.k-pill { position: relative; cursor: pointer; }
+.k-pill input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.k-pill span {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--mb-line);
+  font-size: 14px; font-weight: 500;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.k-pill span svg { width: 16px; height: 16px; }
+.k-pill:hover span { border-color: var(--mb-muted); }
+.k-pill input:checked + span { background: var(--mb-ink); border-color: var(--mb-ink); color: var(--mb-bg); }
+.k-pill input:focus-visible + span { outline: 2px solid var(--mb-accent); outline-offset: 3px; }
+
+.k-checks { display: grid; gap: 12px; }
+.k-check {
+  display: grid; grid-template-columns: auto 1fr; gap: 12px;
+  align-items: start;
+  font-size: 14px; line-height: 1.5;
+  color: var(--mb-ink);
+  cursor: pointer;
+}
+.k-check input {
+  width: 18px; height: 18px;
+  margin-top: 2px;
+  accent-color: var(--mb-accent);
+  cursor: pointer;
+}
+
+.k-form-submit { width: 100%; }
+.k-form-submit[disabled] { opacity: 0.6; cursor: progress; }
+
+.k-form-note {
+  display: flex; gap: 8px; align-items: flex-start;
+  font-size: 13px; line-height: 1.45;
+  color: var(--mb-muted);
+}
+.k-form-note svg { flex-shrink: 0; margin-top: 2px; }
+
+/* Estados del envío */
+.k-form-status {
+  padding: 14px 16px;
+  border-radius: var(--mb-r-sm);
+  font-size: 14px;
+}
+.k-form-status a { font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.k-form-status.is-ok { background: var(--mb-inv); color: var(--mb-on-inv); font-weight: 600; }
+.k-form-status.is-error { background: #3a1415; color: #ffd9da; border: 1px solid #6b2427; }
+.k-form-status:focus { outline: none; }
+
+/* Honeypot antispam: oculto para personas */
+.k-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+@media (max-width: 600px) {
+  .k-form-row { grid-template-columns: 1fr; }
+}
+
+/* Las píldoras y checks son <label>: no heredan el estilo de etiqueta de campo */
+.k-field label.k-pill {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--mb-ink);
+}

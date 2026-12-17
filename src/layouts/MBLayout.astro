@@ -1,22 +1,22 @@
 ---
-/* Layout del nuevo diseño V2 (Home Kine4Life y /training). */
+/* Layout de la marca Maxi Bargas (Design System "Maxi Bargas").
+   theme="k4l" aplica el tema claro con el verde de Kine4Life al contenido; header y footer siguen la marca madre. */
 import SEO from '../components/layout/SEO.astro';
-import HeaderV2 from '../components/v2/HeaderV2.astro';
-import FooterV2 from '../components/v2/FooterV2.astro';
-import type { BrandVariant } from '../components/v2/LogoV2.astro';
-import '../styles/v2/tokens.css';
-import '../styles/v2/base.css';
+import Header from '../components/mb/Header.astro';
+import Footer from '../components/mb/Footer.astro';
+import '../styles/mb/tokens.css';
+import '../styles/mb/base.css';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
   schema?: boolean;
-  /** Marca del header y footer: Kine4Life (por defecto) o Training */
-  brandVariant?: BrandVariant;
+  canonical?: boolean;
+  theme?: 'dark' | 'k4l';
 }
 
-const { brandVariant = 'kine4life', ...props } = Astro.props;
+const { theme = 'dark', ...props } = Astro.props;
 ---
 <!doctype html>
 <html lang="es">
@@ -28,18 +28,18 @@ const { brandVariant = 'kine4life', ...props } = Astro.props;
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#1c3f30" />
+  <meta name="theme-color" content="#0b0b0b" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400..700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" />
 </head>
 <body>
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
-  <HeaderV2 variant={brandVariant} />
-  <main id="contenido">
+  <Header />
+  <main id="contenido" data-theme={theme === 'k4l' ? 'k4l' : undefined}>
     <slot />
   </main>
-  <FooterV2 variant={brandVariant} />
+  <Footer />
 
   <script>
     import '../scripts/nav';

@@ -1,0 +1,13 @@
+---
+/* Espacio reservado para una fotografía real (fondo oscuro, luz lateral).
+   TODO(FOTO): reemplazar por <Picture> con la foto real cuando esté disponible. */
+interface Props {
+  label: string;
+  class?: string;
+}
+const { label, class: className } = Astro.props;
+---
+<div class:list={['mb-photo', className]} role="img" aria-label={`Espacio reservado: ${label}`}>
+  <b aria-hidden="true"></b>
+  <span>{label}</span>
+</div>

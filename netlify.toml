@@ -5,4 +5,15 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Las redirecciones .html -> URL limpia se agregarán después de probar el Deploy Preview.
+# Servicios pasó a ser la página de Kine4Life (dos caminos: Training y Kine4Life).
+[[redirects]]
+  from = "/servicios"
+  to = "/kine4life"
+  status = 301
+
+[[redirects]]
+  from = "/servicios.html"
+  to = "/kine4life"
+  status = 301
+
+# Las redirecciones .html -> URL limpia del resto se agregarán después de probar el Deploy Preview.

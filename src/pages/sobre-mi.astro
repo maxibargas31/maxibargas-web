@@ -1,129 +1,100 @@
 ---
-import V2Layout from '../layouts/V2Layout.astro';
-import Icon from '../components/v2/Icon.astro';
-import PhotoSlot from '../components/v2/PhotoSlot.astro';
-import { brand, ctaV2 } from '../config/site';
-import '../styles/pages/sobre-mi-v2.css';
-// TODO(SEO): revisar título y description definitivos de Sobre mí.
+import MBLayout from '../layouts/MBLayout.astro';
+import Icon from '../components/mb/Icon.astro';
+import Photo from '../components/mb/Photo.astro';
+import { brand, cta } from '../config/site';
+import '../styles/pages/sobre-mi.css';
+// Textos: "Maxi Bargas — Dirección de marca personal" (manifiesto y principio "no vender humo").
 
-const roles = ['Kinesiólogo', 'Masajista terapéutico', 'Entrenador'];
-
-const enfoque = [
-  { n: '01', icon: 'search', title: 'Escuchar y evaluar', text: 'Entender a la persona antes de decidir qué hacer.' },
-  { n: '02', icon: 'hand', title: 'Tratar cuando es necesario', text: 'Utilizar terapia manual, masaje y otras herramientas cuando pueden ayudar.' },
-  { n: '03', icon: 'dumbbell', title: 'Construir capacidad', text: 'Usar movimiento, ejercicio y fuerza para recuperar autonomía.' },
-] as const;
+const principios = [
+  'Plazos reales: lo que se puede lograr en tres meses, no lo que vende.',
+  'Decir "depende" o "no sé" cuando corresponde.',
+  'Mostrar números reales, también los que no salieron.',
+  'No prometer lo que no depende de mí.',
+];
 ---
-<V2Layout
-  title={`Sobre mí — ${brand.name} · ${brand.method}`}
-  description="Soy Maxi Bargas, kinesiólogo, masajista terapéutico y entrenador. Integro esos tres mundos para que tu cuerpo pueda hacer más."
+<MBLayout
+  title={`Sobre mí — ${brand.name} · ${brand.role}`}
+  description={`Soy ${brand.name}, ${brand.role.toLowerCase()} en ${brand.city}. Entreno todos los días y acompaño a otros a construir un cuerpo fuerte y capaz, sin vender humo.`}
 >
-  <!-- ═══ 1. HERO ═══ -->
-  <section class="m-hero">
-    <div class="k-wrap m-hero-grid">
-      <div class="m-hero-copy">
-        <span class="k-eyebrow" data-reveal>Sobre mí</span>
-        <h1 class="k-display m-hero-title" data-reveal>
-          <span>No trabajo solo para que te duela menos.</span>
-          <span class="is-green">Quiero que tu cuerpo pueda hacer <mark>más</mark>.</span>
-        </h1>
-        <div class="m-hero-text" data-reveal>
-          <p class="m-hero-intro">Soy {brand.name}, kinesiólogo, masajista terapéutico y entrenador.</p>
-          <p>Mi forma de trabajar nace de integrar esos tres mundos: entender qué te está limitando, ayudarte a recuperar movimiento y acompañarte a construir un cuerpo más fuerte y capaz.</p>
+  <!-- ═══ HERO ═══ -->
+  <section class="mb-section s-hero">
+    <div class="mb-wrap s-hero-grid">
+      <div data-reveal>
+        <p class="mb-label is-accent">Sobre mí</p>
+        <h1 class="mb-display s-title">No vendo humo<span class="dot">.</span></h1>
+        <div class="mb-prose s-intro">
+          <p class="mb-lead">Soy {brand.name}, {brand.role.toLowerCase()}. Durante años manejé gimnasios y entrené mal por el desgaste. Hoy entreno todos los días y armé mi vida para que eso no se negocie.</p>
+          <p class="mb-muted">Eso es lo que hago con vos: un plan real, para tu vida real.</p>
         </div>
       </div>
+      <Photo label="Maxi · entrenando o atendiendo" />
+    </div>
+  </section>
 
-      <div class="m-hero-media" data-reveal>
-        <PhotoSlot />
-        <ul class="m-roles" aria-label="Perfil profesional">
-          {roles.map((r) => <li>{r}</li>)}
-        </ul>
+  <!-- ═══ MANIFIESTO ═══ -->
+  <section class="mb-section mb-inv">
+    <div class="mb-wrap s-manifesto" data-reveal>
+      <div>
+        <p class="mb-label">Manifiesto</p>
+        <p class="mb-h2 s-manifesto-title">El cuerpo es un gran lugar por donde empezar<span class="dot">.</span></p>
+      </div>
+      <div class="mb-prose">
+        <p>Creo que el ser humano tiene una capacidad enorme de desarrollarse. Que muchas veces vivimos por debajo de nuestro verdadero potencial, no porque no podamos más, sino porque todavía no descubrimos de qué somos capaces.</p>
+        <p>Para mí, entrenar es una de las mejores formas de descubrirlo. Cuando entrenás no solo ganás fuerza, resistencia o un mejor físico. También ganás confianza, disciplina, autonomía y otra forma de verte.</p>
+        <p>Me interesa entender cómo funciona una persona: su cuerpo, su mente, lo que hace y su capacidad de cambiar. Estudio, entreno, pruebo, emprendo, me equivoco y aprendo.</p>
+        <p>No tengo todas las respuestas, y no voy a vender humo. Estoy construyendo mi propia vida mientras acompaño a otros a construir la suya.</p>
       </div>
     </div>
   </section>
 
-  <!-- ═══ 2. MI RECORRIDO ═══ -->
-  <section class="k-section m-story">
-    <div class="k-wrap m-story-grid">
-      <div class="m-story-head" data-reveal>
-        <span class="k-eyebrow">Mi recorrido</span>
-        <h2 class="k-h2">De tratar el dolor a construir capacidad</h2>
+  <!-- ═══ CÓMO LO HAGO ═══ -->
+  <section class="mb-section">
+    <div class="mb-wrap s-how">
+      <div data-reveal>
+        <p class="mb-label is-accent">El principio</p>
+        <h2 class="mb-h2">Hablar de lo real y posible<span class="dot">.</span></h2>
+        <p class="mb-muted s-how-text">No alcanza con decirlo, porque lo dice cualquiera. Se nota en cómo trabajo:</p>
       </div>
+      <ul class="mb-dotlist" data-reveal>
+        {principios.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+  </section>
 
-      <div class="m-story-body" data-reveal>
-        <p>Durante años trabajé ligado al entrenamiento y la preparación física.</p>
-        <p>Con el tiempo entendí que muchas personas no necesitaban solamente tratamiento ni solamente entrenamiento.</p>
-        <p class="m-story-key">Necesitaban un puente entre ambos.</p>
-
-        <div class="m-bridge" aria-hidden="true">
-          <span class="m-bridge-node">Tratamiento</span>
-          <span class="m-bridge-line"></span>
-          <span class="m-bridge-node is-center">{brand.method}</span>
-          <span class="m-bridge-line"></span>
-          <span class="m-bridge-node">Entrenamiento</span>
-        </div>
-
-        <p class="m-story-close">De ahí nace {brand.method}.</p>
+  <!-- ═══ LO QUE HAGO ═══ -->
+  <section class="mb-section">
+    <div class="mb-wrap">
+      <div class="mb-head" data-reveal>
+        <p class="mb-label is-accent">Lo que hago</p>
+        <h2 class="mb-h2">Entiendo el cuerpo cuando algo molesta. Y sé cargarlo<span class="dot">.</span></h2>
+        <p class="mb-muted">Es lo que me separa de la mayoría de los entrenadores y del profesional que solo habla de lesiones. Por eso trabajo en dos caminos que se conectan.</p>
+      </div>
+      <div class="s-paths">
+        <a href="/training" class="s-path" data-reveal>
+          <span class="mb-label">Quiero entrenar</span>
+          <span class="mb-h2">Training<span class="dot">.</span></span>
+          <span class="mb-muted">Entrenamiento 1 a 1 de una hora, con alimentación, hábitos y seguimiento.</span>
+          <span class="s-path-go">Conocer Training <Icon name="arrow-right" /></span>
+        </a>
+        <a href="/kine4life" class="s-path" data-reveal>
+          <span class="mb-label">Algo me molesta</span>
+          <span class="mb-h2">{brand.method}<span class="dot s-dot-k4l">.</span></span>
+          <span class="mb-muted">Kinesiología, masaje terapéutico y ejercicio para el dolor que vuelve.</span>
+          <span class="s-path-go">Conocer {brand.method} <Icon name="arrow-right" /></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ═══ 3. CÓMO ENTIENDO MI TRABAJO ═══ -->
-  <section class="k-section m-work k-on-green">
-    <div class="k-wrap">
-      <div class="k-head" data-reveal>
-        <span class="k-eyebrow">Mi enfoque</span>
-        <h2 class="k-h2">Cómo entiendo mi trabajo</h2>
-      </div>
-      <ol class="m-work-grid" data-stagger>
-        {enfoque.map((e) => (
-          <li class="m-work-card">
-            <div class="m-work-top">
-              <span class="m-work-n" aria-hidden="true">{e.n}</span>
-              <span class="m-work-icon"><Icon name={e.icon} /></span>
-            </div>
-            <h3>{e.title}</h3>
-            <p>{e.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- ═══ 4. FRASE DESTACADA ═══ -->
-  <section class="m-quote">
-    <div class="k-wrap" data-reveal>
-      <blockquote>
-        <p>“No quiero que dependas permanentemente de una camilla. <em>Quiero ayudarte a construir un cuerpo cada vez más capaz.</em>”</p>
-        <footer>— {brand.name}</footer>
-      </blockquote>
-    </div>
-  </section>
-
-  <!-- ═══ 5. ¿POR QUÉ KINE4LIFE? ═══ -->
-  <section class="k-section m-why">
-    <div class="k-wrap m-why-grid">
-      <div class="m-why-copy" data-reveal>
-        <h2 class="k-h2">¿Por qué {brand.method}?</h2>
-        <p class="m-why-lead">Porque el objetivo no es simplemente superar una molestia puntual.</p>
-        <p>Es poder seguir moviéndote, entrenando y haciendo las cosas que son importantes para vos durante toda la vida.</p>
-      </div>
-      <div class="m-lockup k-on-green" data-reveal>
-        <span class="m-lockup-name">KINE4LIFE</span>
-        <span class="m-lockup-rule" aria-hidden="true"></span>
-        <span class="m-lockup-tag">Movimiento para toda la vida.</span>
+  <!-- ═══ CTA ═══ -->
+  <section class="mb-section s-cta">
+    <div class="mb-wrap" data-reveal>
+      <h2 class="mb-display">Contame qué te pasa<span class="dot">.</span></h2>
+      <div class="s-actions">
+        <a href={cta.contame} class="mb-btn mb-btn--primary">Escribir mi consulta <Icon name="arrow-right" /></a>
+        <a href={cta.whatsapp} target="_blank" rel="noopener" class="mb-btn"><Icon name="message" /> Hablar por WhatsApp</a>
       </div>
     </div>
   </section>
-
-  <!-- ═══ 6. CTA FINAL ═══ -->
-  <section class="m-final k-on-green">
-    <div class="k-wrap m-final-inner" data-reveal>
-      <h2 class="k-display m-final-title">Contame qué te está pasando.</h2>
-      <div class="m-final-actions">
-        <a href={ctaV2.evaluacionInicial} target="_blank" rel="noopener" class="k-btn k-btn--cream">Quiero una evaluación <Icon name="arrow-right" /></a>
-        <a href={ctaV2.contame} class="k-btn k-btn--line-light">Contame qué te pasa</a>
-      </div>
-    </div>
-  </section>
-</V2Layout>
+</MBLayout>

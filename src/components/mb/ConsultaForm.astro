@@ -1,13 +1,13 @@
 ---
 /*
   Formulario "Contame qué te pasa" — Netlify Forms (consulta-kine4life).
-  Lo usan la Home y Contacto. Se envía por fetch a "/" (sin recargar la página);
+  Lo usa Contacto (antes también la Home). Se envía por fetch a "/" (sin recargar la página);
   Netlify detecta el formulario en el HTML generado durante el deploy.
   No conecta newsletter, CRM ni emails automáticos al paciente.
 */
 import Icon from './Icon.astro';
-import { brand, ctaV2 } from '../../config/site';
-import '../../styles/v2/form.css';
+import { brand, cta } from '../../config/site';
+import '../../styles/mb/form.css';
 
 const FORM_NAME = 'consulta-kine4life';
 const SUBJECT = '[K4L Consulta] Nueva consulta desde la web';
@@ -43,6 +43,15 @@ const SUBJECT = '[K4L Consulta] Nueva consulta desde la web';
     <input id="c-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" />
   </div>
 
+  <fieldset class="k-field k-choice">
+    <legend>¿Qué te interesa? <span class="k-opt">(opcional)</span></legend>
+    <div class="k-choice-options">
+      <label class="k-pill"><input type="radio" name="interes" value="training" /><span>Training</span></label>
+      <label class="k-pill"><input type="radio" name="interes" value="kine4life" /><span>Kine4Life</span></label>
+      <label class="k-pill"><input type="radio" name="interes" value="no-se" /><span>No sé todavía</span></label>
+    </div>
+  </fieldset>
+
   <div class="k-field">
     <label for="c-pasa">¿Qué te está pasando?</label>
     <textarea id="c-pasa" name="consulta" rows="4" required placeholder="Contame brevemente qué sentís, desde cuándo y cuándo aparece la molestia."></textarea>
@@ -68,11 +77,11 @@ const SUBJECT = '[K4L Consulta] Nueva consulta desde la web';
     </label>
     <label class="k-check">
       <input type="checkbox" name="consentimiento_contenidos" value="si" />
-      <span>También quiero recibir ocasionalmente contenidos de {brand.method} sobre movimiento, salud y entrenamiento.</span>
+      <span>También quiero recibir ocasionalmente contenidos de {brand.name} sobre movimiento, salud y entrenamiento.</span>
     </label>
   </div>
 
-  <button type="submit" class="k-btn k-btn--green k-form-submit">Enviar mi consulta <Icon name="arrow-right" /></button>
+  <button type="submit" class="mb-btn mb-btn--primary k-form-submit">Enviar mi consulta <Icon name="arrow-right" /></button>
 
   <p class="k-form-note"><Icon name="info" size={16} /> Este formulario no sustituye una evaluación profesional ni está destinado a urgencias médicas.</p>
 
@@ -80,7 +89,7 @@ const SUBJECT = '[K4L Consulta] Nueva consulta desde la web';
     Gracias. Recibí tu consulta y voy a responderte lo antes posible.
   </p>
   <p class="k-form-status is-error" data-status="error" role="alert" hidden>
-    No se pudo enviar la consulta. Probá de nuevo en unos minutos o <a href={ctaV2.whatsapp} target="_blank" rel="noopener">escribime por WhatsApp</a>.
+    No se pudo enviar la consulta. Probá de nuevo en unos minutos o <a href={cta.whatsapp} target="_blank" rel="noopener">escribime por WhatsApp</a>.
   </p>
 </form>
 

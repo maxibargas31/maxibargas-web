@@ -9,8 +9,13 @@ export const siteUrl = 'https://maxibargas.com';
 /* ── MARCA ── */
 export const brand = {
   name: 'Maxi Bargas',
+  // Perfil público (Design System "Maxi Bargas"). Nunca "licenciado", "fisioterapeuta" ni "médico".
+  // TODO(LEGAL): el Plan maestro V3 pide confirmar con un profesional el uso público del título.
+  role: 'Entrenador personal y kinesiólogo',
+  promise: 'Te ayudo a ponerte fuerte y en forma con una hora de entrenamiento, una alimentación que puedas sostener y los hábitos y la cabeza para no largar.',
   method: 'Kine4Life',
-  role: 'Kinesiólogo terapéutico',
+  training: 'Training',
+  consultorio: 'Solymar',
   roles: 'Kinesiólogo · Masajista terapéutico · Entrenador',
   attention: 'Atención individual 1 a 1',
   city: 'Ciudad de la Costa',
@@ -41,6 +46,7 @@ export const whatsappMessages = {
   evaluacion: 'Hola Maxi, quiero una evaluación',
   training: 'Hola Maxi, quiero ser parte de la comunidad de Training',
   evaluacionInicial: 'Hola Maxi, quiero coordinar una evaluación inicial.',
+  trainingInfo: 'Hola Maxi, quiero empezar a entrenar con vos.',
   procesoKine4life: 'Hola Maxi, quiero saber más sobre el Proceso Kine4Life.',
 } as const;
 
@@ -107,33 +113,33 @@ export const nav = [
 
 /* ── SEO POR DEFECTO ── */
 export const seo = {
-  defaultTitle: 'Maxi Bargas — Kinesiología Terapéutica · Ciudad de la Costa',
-  // TODO(SEO): description neutra temporal. Reemplazar por copy definitivo.
-  defaultDescription: 'Maxi Bargas, kinesiólogo terapéutico en Ciudad de la Costa, Uruguay.',
+  defaultTitle: 'Maxi Bargas — Entrenador personal y kinesiólogo · Ciudad de la Costa',
+  defaultDescription: 'Te ayudo a ponerte fuerte y en forma con una hora de entrenamiento, una alimentación que puedas sostener y los hábitos y la cabeza para no largar. Ciudad de la Costa, presencial y online.',
 } as const;
 
-/* ── V2 (Kine4Life) ── */
-// Menú de la Home V2. Las demás páginas siguen con `nav` hasta migrar su diseño.
-export const navV2 = [
-  { label: 'Método', href: '/#metodo' },
-  { label: 'Servicios', href: '/servicios' },
+/* ── MARCA MAXI BARGAS (sitio actual) ── */
+// Menú principal: los dos caminos primero.
+export const navMain = [
+  { label: 'Training', href: '/training' },
+  { label: 'Kine4Life', href: '/kine4life' },
   { label: 'Sobre mí', href: '/sobre-mi' },
   { label: 'Contacto', href: '/contacto' },
 ] as const;
 
-// Destinos de los CTA de la V2 (provisorios, centralizados para cambiarlos fácil).
-export const ctaV2 = {
-  // No existe todavía un evento de Calendly para evaluación: por ahora va a WhatsApp.
-  evaluacion: whatsappLink(whatsappMessages.evaluacion),
-  // "Agendar" lleva a las opciones para empezar.
-  agendar: '/#empezar',
-  contame: '/#contame',
-  masaje: booking.calendly.masaje,
-  proceso: '/servicios',
+// Destinos de los CTA, centralizados.
+export const cta = {
+  // CTA principal de la marca: la persona no necesita saber qué servicio busca.
+  contame: '/contacto#contame',
   whatsapp: whatsappLink(),
-  // /training: sin formulario ni newsletter todavía; "Quiero ser parte" abre WhatsApp.
-  training: whatsappLink(whatsappMessages.training),
-  // /servicios (V2)
-  evaluacionInicial: whatsappLink(whatsappMessages.evaluacionInicial),
-  procesoInfo: whatsappLink(whatsappMessages.procesoKine4life),
+  training: whatsappLink(whatsappMessages.trainingInfo),
+  // No existe todavía un evento de Calendly para evaluación: por ahora va a WhatsApp.
+  evaluacion: whatsappLink(whatsappMessages.evaluacionInicial),
+  masaje: booking.calendly.masaje,
+  procesoKine: whatsappLink(whatsappMessages.procesoKine4life),
+} as const;
+
+// Redes (data de Notion "Sistema de Contenido").
+export const social = {
+  instagram: { handle: '@maxibargas31', url: 'https://www.instagram.com/maxibargas31/' },
+  kine4life: { handle: '@kine4life.uy', url: 'https://www.instagram.com/kine4life.uy/' },
 } as const;

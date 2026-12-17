@@ -1,0 +1,34 @@
+---
+import { brand, contact, navMain, social, whatsappLink } from '../../config/site';
+
+const year = new Date().getFullYear();
+---
+<footer class="mb-footer">
+  <div class="mb-wrap">
+    <div class="mb-footer-top">
+      <div class="mb-footer-brand">
+        <a href="/" class="mb-logo">{brand.name}<span class="dot">.</span></a>
+        <p class="mb-footer-tag">{brand.role} · {brand.city}, {brand.country}</p>
+      </div>
+      <div>
+        <h2>Sitio</h2>
+        <ul>
+          {navMain.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href={whatsappLink()} target="_blank" rel="noopener">WhatsApp {contact.whatsapp.display}</a></li>
+          <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          <li><a href={social.instagram.url} target="_blank" rel="noopener">{social.instagram.handle}</a></li>
+          <li><a href={social.kine4life.url} target="_blank" rel="noopener">{social.kine4life.handle}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mb-footer-bottom">
+      <p>© {year} {brand.name}</p>
+      <p>{brand.city} · {brand.country}</p>
+    </div>
+  </div>
+</footer>

@@ -1,77 +1,148 @@
 ---
-/*
-  /training — exploración de la futura comunidad (primera versión visual).
-  Fuera del menú, noindex y fuera del sitemap. Sin formulario, newsletter ni pagos.
-*/
-import V2Layout from '../layouts/V2Layout.astro';
-import Icon from '../components/v2/Icon.astro';
-import { brand, ctaV2 } from '../config/site';
+import MBLayout from '../layouts/MBLayout.astro';
+import Icon from '../components/mb/Icon.astro';
+import Photo from '../components/mb/Photo.astro';
+import { brand, cta } from '../config/site';
 import '../styles/pages/training.css';
+// Oferta según Plan maestro 2027 V3. Los precios son de referencia y no se publican.
 
-const pilares = [
-  { n: '01', icon: 'dumbbell', title: 'Entrenamiento', text: 'Fuerza, CrossFit, conditioning, movilidad y capacidad física.' },
-  { n: '02', icon: 'book', title: 'Aprender', text: 'Contenido práctico para entender cómo y por qué entrenamos.' },
-  { n: '03', icon: 'trending-up', title: 'Progresar', text: 'Planificación, hábitos, seguimiento y objetivos.' },
-  { n: '04', icon: 'users', title: 'Comunidad', text: 'Personas entrenando, aprendiendo y progresando juntas.' },
-] as const;
+const incluye = [
+  { title: 'Entrenamiento', text: 'Fuerza y acondicionamiento con progresión individual, en una hora.' },
+  { title: 'Alimentación', text: 'Dos semanas de observación, educación general y hábitos. Lo que exceda lo general se deriva.' },
+  { title: 'Descanso y recuperación', text: 'Sueño, energía y estrés, para ajustar la carga.' },
+  { title: 'Cabeza', text: 'Usar el entrenamiento para ganar confianza y autonomía.' },
+];
+
+const pasos = [
+  { n: '01', title: 'Conversación', text: 'Me contás qué querés lograr y cómo es tu semana.' },
+  { n: '02', title: 'Evaluación', text: 'Entrevista, salud, objetivos y punto de partida.' },
+  { n: '03', title: 'Plan', text: 'Dos semanas observando. Después, uno o dos cambios por vez.' },
+  { n: '04', title: 'Reevaluar', text: 'Cada cuatro semanas comparamos con el inicio y ajustamos.' },
+];
+
+const paraQuien = [
+  'Entrenabas y dejaste.',
+  'No estás conforme con cómo te ves o te sentís.',
+  'Querés sentirte fuerte y capaz.',
+  'No lográs sostener el hábito por tu cuenta.',
+  'Tenés poco tiempo.',
+];
 ---
-<V2Layout
-  title={`Training — ${brand.name}`}
-  description="Entrenamiento, educación y comunidad para personas que quieren construir un cuerpo más fuerte, capaz y preparado."
-  noindex
-  brandVariant="training"
+<MBLayout
+  title={`Training — ${brand.name} · Entrenamiento 1 a 1 en una hora`}
+  description="Entrenamiento 1 a 1 de una hora: fuerza, músculo y conditioning, con alimentación, hábitos y seguimiento. Presencial en Ciudad de la Costa y online."
 >
   <!-- ═══ HERO ═══ -->
-  <section class="t-hero">
-    <div class="k-wrap t-hero-inner">
-      <p class="t-kicker" data-reveal>
-        <span class="t-kicker-main">Training</span>
-        <span>by {brand.name}</span>
-      </p>
-
-      <h1 class="k-display t-title" data-reveal>
-        <span>Entrená mejor.</span>
-        <span>Entendé lo que hacés.</span>
-        <span class="is-accent">Progresá con criterio.</span>
-      </h1>
-
-      <div class="t-hero-foot" data-reveal>
-        <p class="t-hero-text">
-          Entrenamiento, educación y comunidad para personas que quieren construir un cuerpo más fuerte, capaz y preparado.
-        </p>
-        <a href="#comunidad" class="k-btn k-btn--cream">Quiero ser parte <Icon name="arrow-right" /></a>
+  <section class="mb-section t-hero">
+    <div class="mb-wrap t-hero-grid">
+      <div data-reveal>
+        <p class="mb-label is-accent">Training by {brand.name}</p>
+        <h1 class="mb-display t-title">Entrená mejor. Entendé lo que hacés. Progresá con criterio<span class="dot">.</span></h1>
+        <p class="mb-lead t-lead">Para personas con trabajo y poco tiempo que quieren un cuerpo fuerte y atlético sin vivir en el gimnasio.</p>
+        <div class="t-actions">
+          <a href={cta.training} target="_blank" rel="noopener" class="mb-btn mb-btn--primary">Quiero empezar <Icon name="arrow-right" /></a>
+          <a href="#como" class="mb-btn">Cómo funciona</a>
+        </div>
       </div>
+      <Photo label="Mi hora · fuerza, músculo y conditioning" />
     </div>
-    <span class="t-watermark" aria-hidden="true">Training</span>
   </section>
 
-  <!-- ═══ PILARES ═══ -->
-  <section class="k-section t-pilares">
-    <div class="k-wrap">
-      <h2 class="sr-only">Qué es Training</h2>
-      <ol class="t-grid" data-stagger>
-        {pilares.map((p) => (
-          <li class="t-card">
-            <div class="t-card-top">
-              <span class="t-card-n" aria-hidden="true">{p.n}</span>
-              <span class="t-card-icon"><Icon name={p.icon} /></span>
-            </div>
+  <!-- ═══ UNA HORA ═══ -->
+  <section class="mb-section mb-inv">
+    <div class="mb-wrap t-hour" data-reveal>
+      <p class="mb-h2">Una hora bien hecha alcanza<span class="dot">.</span></p>
+      <p class="mb-muted">No hacen falta dos horas de gimnasio para progresar: hace falta un plan bien hecho, adaptado a tu cuerpo y a tus días reales.</p>
+    </div>
+  </section>
+
+  <!-- ═══ QUÉ INCLUYE ═══ -->
+  <section class="mb-section">
+    <div class="mb-wrap">
+      <div class="mb-head" data-reveal>
+        <p class="mb-label is-accent">Qué incluye</p>
+        <h2 class="mb-h2">Más que una rutina<span class="dot">.</span></h2>
+      </div>
+      <ul class="t-pillars" data-reveal>
+        {incluye.map((p) => (
+          <li>
             <h3>{p.title}</h3>
-            <p>{p.text}</p>
+            <p class="mb-muted">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ MODALIDADES ═══ -->
+  <section class="mb-section">
+    <div class="mb-wrap">
+      <div class="mb-head" data-reveal>
+        <p class="mb-label is-accent">Modalidades</p>
+        <h2 class="mb-h2">Presencial u online<span class="dot">.</span></h2>
+      </div>
+      <div class="t-modes">
+        <article class="t-mode" data-reveal>
+          <p class="mb-label">{brand.city}</p>
+          <h3 class="mb-h1">Presencial 1 a 1</h3>
+          <p class="mb-muted">En el mini gym. Evaluación, plan individual, dos sesiones por semana de 60 minutos, check-in semanal y reevaluación cada cuatro semanas.</p>
+          <a href={cta.training} target="_blank" rel="noopener" class="mb-btn mb-btn--primary">Consultar <Icon name="arrow-right" /></a>
+        </article>
+        <article class="t-mode" data-reveal>
+          <p class="mb-label">Lista de espera</p>
+          <h3 class="mb-h1">Online</h3>
+          <p class="mb-muted">Plan, ajustes semanales y seguimiento por mensaje. Para quien está lejos o prefiere entrenar por su cuenta con guía.</p>
+          <a href={cta.training} target="_blank" rel="noopener" class="mb-btn">Anotarme <Icon name="arrow-right" /></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CÓMO FUNCIONA ═══ -->
+  <section class="mb-section" id="como">
+    <div class="mb-wrap">
+      <div class="mb-head" data-reveal>
+        <p class="mb-label is-accent">Cómo funciona</p>
+        <h2 class="mb-h2">Primero te evalúo, después te entreno<span class="dot">.</span></h2>
+      </div>
+      <ol class="mb-steps" data-reveal>
+        {pasos.map((s) => (
+          <li class="mb-step">
+            <span class="mb-step-n" aria-hidden="true">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- ═══ ESTO RECIÉN EMPIEZA ═══ -->
-  <section class="t-start k-on-green" id="comunidad">
-    <div class="k-wrap t-start-inner" data-reveal>
-      <h2 class="k-display t-start-title">Esto recién empieza.</h2>
-      <p class="t-start-text">
-        Estoy construyendo una comunidad para personas que quieren tomarse su entrenamiento en serio sin necesidad de ser atletas profesionales.
-      </p>
-      <a href={ctaV2.training} target="_blank" rel="noopener" class="k-btn k-btn--cream">Quiero ser parte <Icon name="arrow-right" /></a>
+  <!-- ═══ PARA QUIÉN ═══ -->
+  <section class="mb-section">
+    <div class="mb-wrap t-who">
+      <div data-reveal>
+        <p class="mb-label is-accent">Para quién es</p>
+        <h2 class="mb-h2">Si te pasa algo de esto, es para vos<span class="dot">.</span></h2>
+      </div>
+      <div data-reveal>
+        <ul class="mb-dotlist">
+          {paraQuien.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="t-bridge">
+          ¿Tenés una molestia que te complica entrenar? Empezamos por <a href="/kine4life">{brand.method}</a>: primero se evalúa, después se entrena.
+        </p>
+      </div>
     </div>
   </section>
-</V2Layout>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="mb-section t-cta">
+    <div class="mb-wrap" data-reveal>
+      <p class="mb-display">Lo difícil no es entrenar. Es sostenerlo<span class="dot">.</span></p>
+      <div class="t-actions">
+        <a href={cta.training} target="_blank" rel="noopener" class="mb-btn mb-btn--primary">Quiero empezar <Icon name="arrow-right" /></a>
+        <a href={cta.contame} class="mb-btn">Contame qué te pasa</a>
+      </div>
+    </div>
+  </section>
+</MBLayout>

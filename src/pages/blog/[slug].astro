@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/ui/PageHero.astro';
+import MBLayout from '../../layouts/MBLayout.astro';
 import '../../styles/pages/blog.css';
 
 export async function getStaticPaths() {
@@ -12,11 +11,14 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<BaseLayout title={`${post.data.title} — Maxi Bargas`} description={post.data.description}>
-  <PageHero eyebrow={post.data.tags[0] ?? 'Blog'}>{post.data.title}</PageHero>
-  <article class="wrap">
-    <div class="post-content">
-      <Content />
+<MBLayout title={`${post.data.title} — Maxi Bargas`} description={post.data.description}>
+  <article class="mb-section">
+    <div class="mb-wrap b-post">
+      <p class="mb-label is-accent">{post.data.tags[0] ?? 'Blog'}</p>
+      <h1 class="mb-h1 b-post-title">{post.data.title}<span class="dot">.</span></h1>
+      <div class="post-content">
+        <Content />
+      </div>
     </div>
   </article>
-</BaseLayout>
+</MBLayout>
