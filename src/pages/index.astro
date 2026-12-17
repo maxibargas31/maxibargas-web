@@ -6,12 +6,13 @@ import { brand, contact, cta } from '../config/site';
 import fotoHome from '../assets/photos/entrenando-peso-muerto.jpg';
 import '../styles/pages/home.css';
 
-// Los cuatro motivos por los que alguien llega (estética, capacidad, longevidad, lesiones).
+// Cliente ideal: 35 a 55 años, de la zona, entrenaba o quiere entrenar, y el cuerpo ya le avisa.
+// Las cuatro señales son de la misma persona (no cuatro públicos distintos).
 const motivos = [
-  { n: '01', title: 'Verte mejor', text: 'Te mirás al espejo y no te sentís cómodo con lo que ves.' },
-  { n: '02', title: 'Rendir más', text: 'Te falta aire en una escalera, en la cancha o jugando con tus hijos.' },
-  { n: '03', title: 'Llegar bien a los 70', text: 'Querés seguir cargando, corriendo y valiéndote por tu cuenta dentro de treinta años.' },
-  { n: '04', title: 'Entrenar sin lesiones', text: 'Cada vez que retomás, algo te duele y volvés a dejar.' },
+  { n: '01', title: 'Retomás y te duele', text: 'Cada vez que volvés a entrenar aparece la misma molestia, y terminás dejando.' },
+  { n: '02', title: 'Te cuesta más que antes', text: 'Te falta aire en una escalera, en la cancha o jugando con tus hijos.' },
+  { n: '03', title: 'No te reconocés', text: 'Te mirás al espejo y no te sentís cómodo con cómo te ves.' },
+  { n: '04', title: 'Pensás en el después', text: 'Querés llegar a los 60 o a los 70 haciendo lo que te gusta, sin depender de nadie.' },
 ];
 
 const metodo = [
@@ -54,8 +55,8 @@ const pilares = [
     <div class="mb-wrap">
       <div class="h-drift-head" data-reveal>
         <p class="mb-label is-accent">¿Te pasa?</p>
-        <h2 class="mb-h2">¿Cuándo fue la última vez que corriste a toda velocidad<span class="dot">?</span></h2>
-        <p class="mb-lead h-drift-lead">Nadie deja de moverse de un día para el otro. Se afloja de a poco: una semana sin entrenar, una molestia que no se va, una comida a las apuradas. Hasta que algo que antes era fácil empieza a costar.</p>
+        <h2 class="mb-h2">¿Tu cuerpo ya te está avisando<span class="dot">?</span></h2>
+        <p class="mb-lead h-drift-lead">Entrenabas, o te prometiste volver a hacerlo. Pero algo cambió, y lo que antes hacías sin pensar, hoy lo pensás dos veces.</p>
       </div>
       <ul class="h-motives" data-reveal>
         {motivos.map((m) => (
@@ -66,7 +67,7 @@ const pilares = [
           </li>
         ))}
       </ul>
-      <p class="h-drift-close" data-reveal>Cualquiera sea tu motivo, vale. El camino es el mismo: <strong>construir capacidad<span class="dot">.</span></strong></p>
+      <p class="h-drift-close" data-reveal>La buena noticia: la capacidad se construye. <strong>A cualquier edad, con un plan<span class="dot">.</span></strong></p>
     </div>
   </section>
 
