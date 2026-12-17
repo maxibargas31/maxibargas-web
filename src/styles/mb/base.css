@@ -298,3 +298,9 @@ main[data-theme] { background: var(--mb-bg); color: var(--mb-ink); }
   .mb-footer-top { grid-template-columns: 1fr; }
   .mb-btn { white-space: normal; }
 }
+
+/* Foto real dentro del marco */
+.mb-photo.has-img { padding: 0; display: block; }
+.mb-photo.has-img::before { content: none; }
+.mb-photo.has-img picture,
+.mb-photo.has-img img { width: 100%; height: 100%; object-fit: cover; }

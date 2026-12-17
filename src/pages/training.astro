@@ -3,6 +3,7 @@ import MBLayout from '../layouts/MBLayout.astro';
 import Icon from '../components/mb/Icon.astro';
 import Photo from '../components/mb/Photo.astro';
 import { brand, cta } from '../config/site';
+import fotoTraining from '../assets/photos/training-sentadilla.jpg';
 import '../styles/pages/training.css';
 // Oferta según Plan maestro 2027 V3. Los precios son de referencia y no se publican.
 
@@ -44,7 +45,7 @@ const paraQuien = [
           <a href="#como" class="mb-btn">Cómo funciona</a>
         </div>
       </div>
-      <Photo label="Mi hora · fuerza, músculo y conditioning" />
+      <Photo label="Mi hora" src={fotoTraining} alt={`${brand.name} haciendo sentadilla con barra`} priority />
     </div>
   </section>
 

@@ -3,6 +3,7 @@ import MBLayout from '../layouts/MBLayout.astro';
 import Icon from '../components/mb/Icon.astro';
 import Photo from '../components/mb/Photo.astro';
 import { brand, cta } from '../config/site';
+import fotoSobreMi from '../assets/photos/sobre-mi-bolsa.jpg';
 import '../styles/pages/sobre-mi.css';
 // Textos: "Maxi Bargas — Dirección de marca personal" (manifiesto y principio "no vender humo").
 
@@ -28,7 +29,7 @@ const principios = [
           <p class="mb-muted">Eso es lo que hago con vos: un plan real, para tu vida real.</p>
         </div>
       </div>
-      <Photo label="Maxi · entrenando o atendiendo" />
+      <Photo label="Maxi" src={fotoSobreMi} alt={`${brand.name} entrenando con una bolsa de arena`} priority />
     </div>
   </section>
 
