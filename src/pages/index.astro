@@ -15,8 +15,8 @@ const metodo = [
 
 const pilares = [
   { title: 'Entrenamiento', text: 'Fuerza, músculo y conditioning en una hora.' },
-  { title: 'Alimentación', text: 'Porciones claras que puedas sostener.' },
-  { title: 'Hábitos', text: 'Pocos cambios por vez, que entren en tu semana.' },
+  { title: 'Alimentación', text: 'En base a lo que te gusta y lo que te nutre, adaptada a tu rutina.' },
+  { title: 'Hábitos', text: 'Hábitos saludables que te acercan a lo que querés lograr.' },
   { title: 'Seguimiento', text: 'Medimos y ajustamos con datos.' },
 ];
 ---
@@ -35,7 +35,6 @@ const pilares = [
         <ul class="h-meta">
           <li>Presencial y online</li>
           <li>1 a 1</li>
-          <li>Sin humo</li>
         </ul>
       </div>
       <Photo label="Maxi entrenando" src={fotoHome} alt={`${brand.name} entrenando peso muerto en el gimnasio`} priority />
@@ -48,7 +47,7 @@ const pilares = [
       <div class="mb-head" data-reveal>
         <p class="mb-label is-accent">Dos caminos, una misma idea</p>
         <h2 class="mb-h2">¿Por dónde empezás<span class="dot">?</span></h2>
-        <p class="mb-muted">De la molestia al entrenamiento. Si algo te duele, empezamos por ahí. Si estás listo para entrenar, arrancamos directo.</p>
+        <p class="mb-muted">Del dolor al entrenamiento. Si algo te duele, empezamos por ahí. Si estás listo para entrenar, arrancamos directo.</p>
       </div>
 
       <div class="h-paths">
@@ -94,7 +93,8 @@ const pilares = [
   <section class="mb-section mb-inv">
     <div class="mb-wrap" data-reveal>
       <p class="mb-label">Filosofía</p>
-      <p class="mb-h2 h-quote">El objetivo no es que dependas del tratamiento. Es que cada vez dependas menos de él<span class="dot">.</span></p>
+      <p class="mb-h2 h-quote">Entrenar para ser capaz<span class="dot">.</span></p>
+      <p class="h-quote-text">La fuerza es libertad: poder elegir qué hacer con tu cuerpo hoy, y seguir eligiendo dentro de treinta años. No entreno para ganar ni para la foto. Entreno, y acompaño a entrenar, para construir capacidad para una vida más grande.</p>
     </div>
   </section>
 
@@ -104,7 +104,7 @@ const pilares = [
       <div class="mb-head" data-reveal>
         <p class="mb-label is-accent">Training by {brand.name}</p>
         <h2 class="mb-h2">Entrená mejor. Entendé lo que hacés. Progresá con criterio<span class="dot">.</span></h2>
-        <p class="mb-muted">Para personas con trabajo y poco tiempo que quieren un cuerpo fuerte y atlético sin vivir en el gimnasio.</p>
+        <p class="mb-muted">Para quienes quieren un cuerpo fuerte y atlético sin pasarse dos horas en el gimnasio. Una hora bien hecha alcanza.</p>
       </div>
       <ul class="h-pillars" data-reveal>
         {pilares.map((p) => (
@@ -126,7 +126,7 @@ const pilares = [
         <h2 class="mb-h2">No vendo humo<span class="dot">.</span></h2>
       </div>
       <div class="mb-prose" data-reveal>
-        <p>Soy {brand.name}, entrenador personal y kinesiólogo. Durante años manejé gimnasios y entrené mal por el desgaste. Hoy entreno todos los días y armé mi vida para que eso no se negocie.</p>
+        <p>Soy {brand.name}, entrenador personal y kinesiólogo. Durante años estuve del otro lado, gestionando gimnasios y entrenando poco y mal. Cuando salí, armé mi vida para que entrenar no se negocie: hoy entreno todos los días y acompaño a otros a hacer lo mismo, con criterio.</p>
         <p class="mb-muted">Eso es lo que hago con vos: un plan real, para tu vida real.</p>
         <ul class="mb-dotlist h-about-list">
           <li>Kinesiología y masaje terapéutico</li>
@@ -143,7 +143,7 @@ const pilares = [
     <div class="mb-wrap" data-reveal>
       <p class="mb-label is-accent">Primer paso</p>
       <h2 class="mb-display">Contame qué te pasa<span class="dot">.</span></h2>
-      <p class="mb-muted h-cta-text">No necesitás saber qué necesitás. Contame qué sentís o qué querés lograr, y vemos el mejor primer paso.</p>
+      <p class="mb-muted h-cta-text">Lo primero es saber qué querés. Contame tu objetivo o lo que te está frenando, y vemos qué plan se ajusta mejor a vos.</p>
       <div class="h-actions">
         <a href={cta.contame} class="mb-btn mb-btn--primary">Escribir mi consulta <Icon name="arrow-right" /></a>
         <a href={cta.whatsapp} target="_blank" rel="noopener" class="mb-btn"><Icon name="message" /> WhatsApp {contact.whatsapp.display}</a>

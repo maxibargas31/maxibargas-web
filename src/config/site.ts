@@ -11,7 +11,7 @@ export const brand = {
   name: 'Maxi Bargas',
   // Perfil público (Design System "Maxi Bargas"). Nunca "licenciado", "fisioterapeuta" ni "médico".
   role: 'Entrenador personal y kinesiólogo',
-  promise: 'Te ayudo a ponerte fuerte y en forma con una hora de entrenamiento, una alimentación que puedas sostener y los hábitos y la cabeza para no largar.',
+  promise: 'Te ayudo a ponerte fuerte y en forma con una hora de entrenamiento, una alimentación que puedas sostener, hábitos saludables y una mentalidad que te hace constante.',
   method: 'Kine4Life',
   consultorio: 'Solymar',
   city: 'Ciudad de la Costa',
@@ -62,7 +62,7 @@ export const services = {
 /* ── SEO POR DEFECTO ── */
 export const seo = {
   defaultTitle: 'Maxi Bargas — Entrenador personal y kinesiólogo · Ciudad de la Costa',
-  defaultDescription: 'Te ayudo a ponerte fuerte y en forma con una hora de entrenamiento, una alimentación que puedas sostener y los hábitos y la cabeza para no largar. Ciudad de la Costa, presencial y online.',
+  defaultDescription: 'Te ayudo a ponerte fuerte y en forma con una hora de entrenamiento, una alimentación que puedas sostener, hábitos saludables y una mentalidad que te hace constante. Ciudad de la Costa, presencial y online.',
 } as const;
 
 /* ── NAVEGACIÓN ── */

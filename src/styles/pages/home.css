@@ -76,3 +76,5 @@
   .h-actions .mb-btn { width: 100%; }
   .h-hero-grid .mb-photo { aspect-ratio: 5 / 4; }
 }
+
+.h-quote-text { margin-top: 24px; max-width: 56ch; font-size: 18px; line-height: 1.6; color: var(--mb-inv-muted); }

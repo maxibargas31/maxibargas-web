@@ -9,9 +9,9 @@ import '../styles/pages/training.css';
 
 const incluye = [
   { title: 'Entrenamiento', text: 'Fuerza y acondicionamiento con progresión individual, en una hora.' },
-  { title: 'Alimentación', text: 'Dos semanas de observación, educación general y hábitos. Lo que exceda lo general se deriva.' },
+  { title: 'Alimentación', text: 'En base a lo que te gusta y lo que te nutre, adaptada a tu rutina. Lo que exceda lo general se deriva.' },
   { title: 'Descanso y recuperación', text: 'Sueño, energía y estrés, para ajustar la carga.' },
-  { title: 'Cabeza', text: 'Usar el entrenamiento para ganar confianza y autonomía.' },
+  { title: 'Hábitos y mentalidad', text: 'Hábitos saludables que te acercan a tu objetivo, y la confianza para sostenerlos.' },
 ];
 
 const pasos = [
@@ -26,7 +26,7 @@ const paraQuien = [
   'No estás conforme con cómo te ves o te sentís.',
   'Querés sentirte fuerte y capaz.',
   'No lográs sostener el hábito por tu cuenta.',
-  'Tenés poco tiempo.',
+  'Preferís una hora bien hecha antes que dos a medias.',
 ];
 ---
 <MBLayout
@@ -39,7 +39,7 @@ const paraQuien = [
       <div data-reveal>
         <p class="mb-label is-accent">Training by {brand.name}</p>
         <h1 class="mb-display t-title">Entrená mejor. Entendé lo que hacés. Progresá con criterio<span class="dot">.</span></h1>
-        <p class="mb-lead t-lead">Para personas con trabajo y poco tiempo que quieren un cuerpo fuerte y atlético sin vivir en el gimnasio.</p>
+        <p class="mb-lead t-lead">Para quienes quieren un cuerpo fuerte y atlético sin pasarse dos horas en el gimnasio.</p>
         <div class="t-actions">
           <a href={cta.training} target="_blank" rel="noopener" class="mb-btn mb-btn--primary">Quiero empezar <Icon name="arrow-right" /></a>
           <a href="#como" class="mb-btn">Cómo funciona</a>
