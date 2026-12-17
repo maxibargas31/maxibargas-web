@@ -11,7 +11,7 @@ import '../styles/pages/train4life.css';
 
 const incluye = [
   { title: 'Entrenamiento', text: 'Fuerza, músculo y conditioning con progresión individual. Si algo molesta, se adapta.' },
-  { title: 'Alimentación', text: 'En base a lo que te gusta y lo que te nutre, adaptada a tu rutina. Lo que exceda lo general se deriva.' },
+  { title: 'Alimentación', text: 'En base a lo que te gusta y lo que te nutre, adaptada a tu rutina.' },
   { title: 'Descanso y recuperación', text: 'Sueño, energía y estrés: lo que pasa fuera del gimnasio también cuenta para ajustar la carga.' },
   { title: 'Hábitos y mentalidad', text: 'Hábitos saludables que te acercan a tu objetivo, y la confianza para sostenerlos.' },
 ];
@@ -26,8 +26,8 @@ const pasos = [
 const faq = [
   { q: '¿Tengo la edad o el estado físico para empezar?', a: 'Sí. La fuerza y el movimiento sirven a cualquier edad; lo que cambia es por dónde empezamos y cómo subimos la carga, según cómo responde tu cuerpo.' },
   { q: '¿Y si tengo una molestia o una lesión?', a: 'Primero evaluamos. Si hace falta, empezamos por Kine4Life y, cuando el dolor deja de frenarte, pasamos a entrenar.' },
-  { q: '¿Cuántas veces por semana se entrena?', a: 'En el presencial, dos sesiones de 60 minutos por semana, con un control semanal y una reevaluación cada cuatro semanas.' },
-  { q: '¿Incluye un plan de alimentación?', a: 'Incluye educación y hábitos de alimentación adaptados a tu rutina. Si necesitás un plan nutricional específico, te derivo a un profesional.' },
+  { q: '¿Cuántas veces por semana se entrena?', a: 'Depende de tu objetivo y de los días que tengas disponibles. Lo definimos juntos en la evaluación, y cada sesión dura alrededor de una hora.' },
+  { q: '¿Incluye alimentación?', a: 'Sí: pautas y hábitos de alimentación en base a lo que te gusta y lo que te nutre, adaptados a tu rutina y a tu objetivo.' },
   { q: '¿Cuánto cuesta?', a: 'Depende de la modalidad. Escribime y te paso la información completa.' },
   { q: '¿Dónde se entrena?', a: 'El presencial es en el mini gym, en Ciudad de la Costa. El online es para quien está lejos o prefiere entrenar por su cuenta con guía.' },
 ];
@@ -38,7 +38,7 @@ const paraQuien = [
   'No estás conforme con cómo te ves o te sentís.',
   'Querés llegar fuerte a los 60 y a los 70.',
   'Necesitás a alguien que te ordene y te acompañe.',
-  'Preferís una hora bien hecha antes que dos a medias.',
+  'Querés entrenar bien en una hora, sin vivir en el gimnasio.',
 ];
 ---
 <MBLayout
@@ -50,8 +50,8 @@ const paraQuien = [
     <div class="mb-wrap t-hero-grid">
       <div data-reveal>
         <p class="mb-label is-accent">{brand.train} by {brand.name}</p>
-        <h1 class="mb-display t-title">Entrená mejor. Entendé lo que hacés. Progresá con criterio<span class="dot">.</span></h1>
-        <p class="mb-lead t-lead">Para volver a estar fuerte y en forma con un plan hecho para tu cuerpo, sin pasarte dos horas en el gimnasio.</p>
+        <h1 class="mb-display t-title"><span>Entrená mejor,</span> <span>entendé lo que hacés</span> <span>y progresá con criterio<span class="dot">.</span></span></h1>
+        <p class="mb-lead t-lead">Entrenamiento para estar fuerte y en forma, enfocado 100 % en lo que vos querés lograr.</p>
         <div class="t-actions">
           <a href={cta.empezarTrain} class="mb-btn mb-btn--primary">Quiero empezar <Icon name="arrow-right" /></a>
           <a href="#como" class="mb-btn">Cómo funciona</a>
@@ -65,7 +65,7 @@ const paraQuien = [
   <section class="mb-section mb-inv">
     <div class="mb-wrap t-hour" data-reveal>
       <p class="mb-h2">Una hora bien hecha alcanza<span class="dot">.</span></p>
-      <p class="mb-muted">No hacen falta dos horas para progresar: hace falta un plan bien hecho. Y como mi base es la kinesiología, si algo molesta lo entiendo y lo adapto, en vez de patearlo para adelante.</p>
+      <p class="mb-muted">No se trata de pasar más tiempo en el gimnasio, sino de que cada minuto tenga un para qué. Con un plan pensado para tu objetivo, una hora rinde.</p>
     </div>
   </section>
 
@@ -98,13 +98,13 @@ const paraQuien = [
         <article class="t-mode" data-reveal>
           <p class="mb-label">{brand.city}</p>
           <h3 class="mb-h1">Presencial 1 a 1</h3>
-          <p class="mb-muted">En el mini gym. Evaluación, plan individual, dos sesiones por semana de 60 minutos, check-in semanal y reevaluación cada cuatro semanas.</p>
+          <p class="mb-muted">En el mini gym. Días y frecuencia según tu objetivo y tu disponibilidad. Evaluación, plan individual, seguimiento semanal y reevaluaciones periódicas.</p>
           <a href={cta.training} target="_blank" rel="noopener" class="mb-btn mb-btn--primary">Consultar <Icon name="arrow-right" /></a>
         </article>
         <article class="t-mode" data-reveal>
           <p class="mb-label">Lista de espera</p>
           <h3 class="mb-h1">Online</h3>
-          <p class="mb-muted">Plan, ajustes semanales y seguimiento por mensaje. Para quien está lejos o prefiere entrenar por su cuenta con guía.</p>
+          <p class="mb-muted">Plan de entrenamiento, alimentación y hábitos, con ajustes semanales y seguimiento por mensaje. Para quien está lejos o prefiere entrenar por su cuenta con guía.</p>
           <a href={cta.training} target="_blank" rel="noopener" class="mb-btn">Anotarme <Icon name="arrow-right" /></a>
         </article>
       </div>
@@ -116,7 +116,7 @@ const paraQuien = [
     <div class="mb-wrap">
       <div class="mb-head" data-reveal>
         <p class="mb-label is-accent">Cómo funciona</p>
-        <h2 class="mb-h2">Primero te evalúo, después te entreno<span class="dot">.</span></h2>
+        <h2 class="mb-h2">Primero se evalúa. Después, se entrena<span class="dot">.</span></h2>
       </div>
       <ol class="mb-steps" data-reveal>
         {pasos.map((s) => (

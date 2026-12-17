@@ -1,7 +1,10 @@
 /* ═══ TRAINING — MAXI BARGAS ═══ */
 
 .t-hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
-.t-title { margin-top: 20px; font-size: clamp(48px, 7vw, 96px); }
+.t-title { margin-top: 20px; font-size: clamp(40px, 4.6vw, 64px); line-height: 1.02; }
+/* Una idea por línea para que se lea de un vistazo */
+.t-title > span { display: block; white-space: nowrap; }
+@media (max-width: 520px) { .t-title > span { white-space: normal; } }
 .t-lead { margin: 28px 0 32px; }
 .t-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 

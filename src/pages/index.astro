@@ -3,7 +3,7 @@ import MBLayout from '../layouts/MBLayout.astro';
 import Icon from '../components/mb/Icon.astro';
 import Photo from '../components/mb/Photo.astro';
 import { brand, contact, cta } from '../config/site';
-import fotoHome from '../assets/photos/entrenando-peso-muerto.jpg';
+import fotoHome from '../assets/photos/portada-goblet.jpg';
 import '../styles/pages/home.css';
 
 // Cliente ideal: 35 a 55 años, de la zona, entrenaba o quiere entrenar, y el cuerpo ya le avisa.
@@ -33,7 +33,7 @@ const motivos = [
           <li>1 a 1</li>
         </ul>
       </div>
-      <Photo label="Maxi entrenando" src={fotoHome} alt={`${brand.name} entrenando peso muerto en el gimnasio`} priority />
+      <Photo label="Maxi entrenando" src={fotoHome} alt={`${brand.name} entrenando con una mancuerna en el gimnasio`} priority />
     </div>
   </section>
 
@@ -107,8 +107,8 @@ const motivos = [
         <p>Soy {brand.name}, entrenador personal y kinesiólogo. Durante años estuve del otro lado, gestionando gimnasios y entrenando poco y mal. Cuando salí, armé mi vida para que entrenar no se negocie: hoy entreno todos los días y acompaño a otros a hacer lo mismo, con criterio.</p>
         <p class="mb-muted">Eso es lo que hago con vos: un plan real, para tu vida real.</p>
         <ul class="mb-dotlist h-about-list">
+          <li>Entrenamiento personalizado, enfocado en conseguir tus resultados</li>
           <li>Kinesiología y masaje terapéutico</li>
-          <li>Entrenamiento de fuerza 1 a 1</li>
           <li>{brand.city}, presencial y online</li>
         </ul>
         <a href="/sobre-mi" class="mb-btn h-more">Mi historia <Icon name="arrow-right" /></a>
