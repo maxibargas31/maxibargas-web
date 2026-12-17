@@ -8,6 +8,7 @@ import '../styles/pages/kine4life.css';
 
 const { masaje } = services;
 
+// Cliente ideal: 35 a 55 años, de la zona, con una molestia que lo frena (o le impide volver a entrenar).
 // Objeciones del avatar Kine4Life V2.1 (Notion), respondidas sin prometer resultados.
 const faq = [
   { q: '¿Cuántas sesiones voy a necesitar?', a: 'Depende de tu caso. Después de la evaluación te digo qué espero y en qué plazos, sin prometerte resultados que no dependen de mí.' },
@@ -15,16 +16,17 @@ const faq = [
   { q: '¿Atendés a domicilio?', a: 'Sí, en Ciudad de la Costa y Montevideo. También atiendo en el consultorio de Solymar.' },
   { q: '¿Cuánto dura y cuánto sale una sesión?', a: `El masaje terapéutico dura ${masaje.duration} y sale ${masaje.price}. Para la evaluación o el proceso completo, escribime y te paso la información.` },
   { q: 'Ya probé de todo y el dolor vuelve. ¿Por qué esto sería distinto?', a: 'Porque no empezamos por un tratamiento: empezamos por evaluar qué te está pasando y qué te está limitando. Y después de aliviar, se entrena, para que el cuerpo tenga capacidad y la molestia no vuelva tan fácil.' },
+  { q: '¿Y si después quiero volver a entrenar?', a: 'Es justamente la idea. Cuando el dolor deja de frenarte, podés seguir con Train4Life, con el mismo criterio y sabiendo de dónde venís.' },
   { q: '¿Y si solo quiero un masaje?', a: 'Perfecto, se puede reservar directo. Si en la sesión veo que te serviría otra cosa, te lo digo; la decisión es tuya.' },
 ];
 
 const limites = [
-  'Dolor que vuelve.',
-  'Contracturas o rigidez frecuentes.',
-  'Movimientos que empezaste a evitar.',
-  'Dejaste de entrenar.',
-  'Mejorás, pero la molestia vuelve.',
-  'Sentís que tu cuerpo ya no responde igual.',
+  'La misma molestia vuelve una y otra vez: cuello, espalda, hombro o rodilla.',
+  'Te levantás duro y tardás en arrancar.',
+  'Empezaste a evitar movimientos por miedo a que duela.',
+  'Dejaste de entrenar o de jugar por una lesión.',
+  'Un masaje te alivia, pero a los días vuelve.',
+  'Sentís que el cuerpo ya no responde como antes.',
 ];
 
 const metodo = [
@@ -45,7 +47,7 @@ const metodo = [
       <div data-reveal>
         <p class="mb-label is-accent">{brand.method} by {brand.name}</p>
         <h1 class="mb-display k-title">Tu cuerpo puede volver a hacer más<span class="dot">.</span></h1>
-        <p class="mb-lead k-lead">Si el dolor, la rigidez o una limitación están condicionando lo que hacés, trabajamos para que recuperes movimiento, fuerza y confianza.</p>
+        <p class="mb-lead k-lead">Si el dolor, la rigidez o una lesión te están frenando, lo evaluamos, lo tratamos y te devolvemos al movimiento: a entrenar, a jugar, a tu vida.</p>
         <div class="k-actions">
           <a href={cta.evaluacion} target="_blank" rel="noopener" class="mb-btn mb-btn--primary">Quiero una evaluación <Icon name="arrow-right" /></a>
           <a href={cta.empezarKine} class="mb-btn">Contame qué te pasa</a>
@@ -81,7 +83,7 @@ const metodo = [
     <div class="mb-wrap">
       <div class="mb-head" data-reveal>
         <p class="mb-label is-accent">Cómo podemos empezar</p>
-        <h2 class="mb-h2">Distintas formas de empezar, un mismo objetivo<span class="dot">.</span></h2>
+        <h2 class="mb-h2">Tres formas de empezar<span class="dot">.</span></h2>
       </div>
       <div class="k-options">
         <article class="k-option" data-reveal>
@@ -108,7 +110,7 @@ const metodo = [
           <p class="mb-label">03 · Proceso</p>
           <h3 class="mb-h2">Proceso {brand.method}</h3>
           <p class="k-option-sub">Tratamiento + movimiento + progresión.</p>
-          <p class="mb-muted">Para quien necesita algo más que una sesión aislada. Integramos terapia manual, ejercicio y progresión física según tu punto de partida y tus objetivos.</p>
+          <p class="mb-muted">Para quien quiere resolverlo, no solo aliviarlo. Terapia manual, ejercicio y progresión, hasta que puedas volver a lo tuyo.</p>
           <a href={cta.procesoKine} target="_blank" rel="noopener" class="mb-btn">Quiero saber más <Icon name="arrow-right" /></a>
         </article>
       </div>
@@ -143,7 +145,7 @@ const metodo = [
         <h2 class="mb-h2">Después del dolor, se entrena<span class="dot">.</span></h2>
       </div>
       <div>
-        <p class="mb-muted">Cuando el dolor deja de frenarte, el siguiente paso es construir capacidad para que no vuelva. Ahí sigue Train4Life: entrenamiento 1 a 1 de una hora, con el mismo criterio.</p>
+        <p class="mb-muted">Aliviar es el primer paso. Lo que hace que el dolor no vuelva es construir capacidad. Ahí sigue Train4Life: entrenamiento 1 a 1 de una hora, con el mismo criterio y sabiendo de dónde venís.</p>
         <a href="/train4life" class="mb-btn">Conocer {brand.train} <Icon name="arrow-right" /></a>
       </div>
     </div>
@@ -156,7 +158,7 @@ const metodo = [
     <div class="mb-wrap" data-reveal>
       <p class="mb-label is-accent">Primer paso</p>
       <h2 class="mb-display">Contame qué te pasa<span class="dot">.</span></h2>
-      <p class="mb-muted k-cta-text">No necesitás saber qué tratamiento necesitás ni tener un diagnóstico para escribirme.</p>
+      <p class="mb-muted k-cta-text">No necesitás saber qué tenés ni traer un diagnóstico. Contame qué sentís, desde cuándo y qué te está impidiendo hacer.</p>
       <div class="k-actions">
         <a href={cta.empezarKine} class="mb-btn mb-btn--primary">Escribir mi consulta <Icon name="arrow-right" /></a>
         <a href={cta.whatsapp} target="_blank" rel="noopener" class="mb-btn"><Icon name="message" /> Hablar por WhatsApp</a>
