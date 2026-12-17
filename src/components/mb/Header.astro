@@ -3,6 +3,8 @@ import Icon from './Icon.astro';
 import { brand, cta, navMain } from '../../config/site';
 
 const current = Astro.url.pathname.replace(/\.html$/, '');
+// Contacto no va en el menú: el botón "Contame qué te pasa" ya lleva ahí (sí está en el footer).
+const links = navMain.filter((item) => item.href !== '/contacto');
 ---
 <header class="mb-header" id="navbar">
   <div class="mb-header-inner">
@@ -10,7 +12,7 @@ const current = Astro.url.pathname.replace(/\.html$/, '');
 
     <nav class="mb-nav" aria-label="Principal">
       <ul class="mb-nav-links">
-        {navMain.map((item) => (
+        {links.map((item) => (
           <li><a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a></li>
         ))}
       </ul>
@@ -23,7 +25,7 @@ const current = Astro.url.pathname.replace(/\.html$/, '');
 </header>
 
 <div class="mb-mobnav" id="mob-nav">
-  {navMain.map((item) => <a href={item.href}>{item.label}</a>)}
+  {links.map((item) => <a href={item.href}>{item.label}</a>)}
   <a href={cta.contame} class="mb-btn mb-btn--primary">Contame qué te pasa <Icon name="arrow-right" /></a>
   <p class="mb-mobnav-foot">{brand.role} · {brand.city}</p>
 </div>
